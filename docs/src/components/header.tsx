@@ -9,6 +9,7 @@ import { useState, useEffect } from "react"
 import { ComponentSearch } from "./ComponentSearch"
 import { DocsSidebar } from "./DocsSidebar"
 import { siteConfig } from "@/lib/site-config"
+import { OrynLogo } from "./OrynLogo"
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -57,11 +58,9 @@ export function Header() {
               <Menu className="h-5 w-5" />
             </button>
 
-            <Link href="/" className="flex items-center space-x-2.5 group">
-              <div className="w-7 h-7 rounded-md bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shadow-sm transition-transform group-hover:scale-105">
-                O
-              </div>
-              <span className="font-bold text-base tracking-tight text-foreground">
+            <Link href="/" className="flex items-center space-x-2.5 group shrink-0">
+              <OrynLogo size={28} className="rounded-lg shadow-sm transition-transform group-hover:scale-105 shrink-0" />
+              <span className="font-bold text-base tracking-tight text-foreground whitespace-nowrap">
                 {siteConfig.fullName}
               </span>
             </Link>
@@ -76,7 +75,7 @@ export function Header() {
           <div className="flex items-center space-x-1 sm:space-x-2">
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="flex items-center space-x-2 px-2.5 sm:px-3 py-1.5 rounded-md bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors text-xs font-medium border border-border/40 cursor-pointer"
+              className="flex items-center space-x-2 px-2.5 sm:px-3 py-1.5 rounded-md bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors text-xs font-medium border border-border/40 cursor-pointer whitespace-nowrap shrink-0"
               title="Search components (⌘K)"
             >
               <Search className="h-3.5 w-3.5" />
@@ -91,7 +90,7 @@ export function Header() {
               href={siteConfig.links.npm} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="hidden sm:flex items-center space-x-1.5 px-2.5 py-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors text-xs font-medium"
+              className="hidden sm:flex items-center space-x-1.5 px-2.5 py-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors text-xs font-medium whitespace-nowrap shrink-0"
               title={`View on npm (${siteConfig.packageName})`}
             >
               <span className="font-bold text-red-500 text-xs tracking-tighter">npm</span>
@@ -136,9 +135,7 @@ export function Header() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center space-x-2.5"
                 >
-                  <div className="w-7 h-7 rounded-md bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shadow-sm">
-                    O
-                  </div>
+                  <OrynLogo size={28} className="rounded-lg shadow-sm shrink-0" />
                   <div className="flex items-center gap-1.5">
                     <span className="font-bold text-sm tracking-tight text-foreground">{siteConfig.fullName}</span>
                     <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-mono font-semibold">{siteConfig.version}</span>

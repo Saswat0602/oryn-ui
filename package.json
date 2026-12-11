@@ -1004,11 +1004,19 @@
     "*.css"
   ],
   "keywords": [
+    "oryn",
+    "oryn-ui",
     "react",
     "ui",
+    "ui-library",
     "components",
+    "component-library",
+    "react-components",
     "tailwind",
+    "tailwindcss",
     "typescript",
+    "nextjs",
+    "accessibility",
     "design-system"
   ],
   "author": "Saswat Ranjan Mohanty",

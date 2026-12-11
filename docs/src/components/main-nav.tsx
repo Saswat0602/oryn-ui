@@ -18,7 +18,7 @@ export function MainNav() {
   const pathname = usePathname()
 
   return (
-    <nav className="flex items-center space-x-1 lg:space-x-2">
+    <nav className="flex items-center space-x-0.5 xl:space-x-1">
       {navigation.map((item) => {
         const isActive =
           item.href === "/docs/components"
@@ -30,7 +30,7 @@ export function MainNav() {
             key={item.href}
             href={item.href}
             className={cn(
-              "px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors",
+              "px-2.5 xl:px-3 py-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors whitespace-nowrap",
               isActive 
                 ? "bg-muted text-foreground font-semibold" 
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
