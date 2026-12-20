@@ -2,6 +2,8 @@
 
 import React, { createContext, useContext, useId, useMemo, useState } from 'react'
 import { cn } from '../../lib/utils'
+import { ChartDataExplorer, useChartAccessibility } from './chart-a11y'
+import type { ChartAccessibilityProps } from './chart-a11y'
 
 // ==========================================
 // Chart Theming & Configuration Types
@@ -172,7 +174,7 @@ export const ChartTooltipContent = React.forwardRef<HTMLDivElement, ChartTooltip
       <div
         ref={ref}
         className={cn(
-          'grid min-w-[9rem] items-start gap-1.5 rounded-xl border border-border/60 bg-popover/95 px-3 py-2 text-xs shadow-xl backdrop-blur-md animate-in fade-in-0 zoom-in-95',
+          'grid min-w-[9rem] items-start gap-1.5 rounded-xl border border-border/60 bg-popover/95 px-3 py-2 text-xs shadow-xl backdrop-blur-md motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95',
           className
         )}
       >
@@ -310,7 +312,21 @@ function getCubicBezierSpline(points: Array<{ x: number; y: number }>): string {
 // Chart Component 1: AreaChart (Gradient & Monotone Spline)
 // ==========================================
 
-export interface AreaChartProps extends React.HTMLAttributes<HTMLDivElement> {
+function getSeriesDomain(data: ReadonlyArray<Record<string, unknown>>, keys: readonly string[]) {
+  let min = 0
+  let max = data.length ? 10 : 100
+  for (const row of data) {
+    for (const key of keys) {
+      const value = Number(row[key])
+      if (!Number.isFinite(value)) continue
+      min = Math.min(min, value)
+      max = Math.max(max, value)
+    }
+  }
+  return { min, max }
+}
+
+export interface AreaChartProps extends React.HTMLAttributes<HTMLDivElement>, ChartAccessibilityProps {
   data: Array<Record<string, any>>
   categories: string[]
   index: string
@@ -339,10 +355,15 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
       curveType = 'monotone',
       valueFormatter = (val) => val.toLocaleString(),
       className,
+      title,
+      summary,
+      unit,
       ...props
     },
     ref
   ) => {
+    const a11y = useChartAccessibility({ ...props, title, summary, unit }, 'Area chart visualization')
+    const gradientId = useId()
     const [hoverIndex, setHoverIndex] = useState<number | null>(null)
     const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null)
 
@@ -352,13 +373,12 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
     const chartW = width - padding.left - padding.right
     const chartH = height - padding.top - padding.bottom
 
-    const allValues = data.flatMap((d) => categories.map((cat) => Number(d[cat]) || 0))
-    const maxY = allValues.length ? Math.max(...allValues, 10) : 100
+    const { min: minY, max: maxY } = getSeriesDomain(data, categories)
     const yGridSteps = [0, 0.25, 0.5, 0.75, 1]
 
     const getX = (i: number) =>
       padding.left + (data.length > 1 ? (i / (data.length - 1)) * chartW : chartW / 2)
-    const getY = (val: number) => padding.top + chartH - (val / maxY) * chartH
+    const getY = (val: number) => padding.top + chartH - ((val - minY) / (maxY - minY)) * chartH
 
     // Path calculations for each category
     const seriesPaths = useMemo(() => {
@@ -385,7 +405,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
 
         const firstX = points[0].x
         const lastX = points[points.length - 1].x
-        const groundY = padding.top + chartH
+        const groundY = getY(0)
         const areaPath = `${linePath} L ${lastX} ${groundY} L ${firstX} ${groundY} Z`
 
         return {
@@ -396,7 +416,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
           points,
         }
       })
-    }, [data, categories, colors, curveType, maxY])
+    }, [data, categories, colors, curveType, minY, maxY, showYAxis])
 
     const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
       const rect = e.currentTarget.getBoundingClientRect()
@@ -416,8 +436,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
     return (
       <div ref={ref} className={cn('relative w-full overflow-hidden select-none', className)} {...props}>
         <svg
-          role="img"
-          aria-label={props['aria-label'] || 'Area chart visualization'}
+          {...a11y.svgProps}
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto overflow-visible"
           onMouseMove={handleMouseMove}
@@ -426,11 +445,12 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
             setMousePos(null)
           }}
         >
+          {a11y.description}
           <defs>
             {categories.map((cat, idx) => {
               const color = colors[idx % colors.length] || `var(--color-${cat}, #3b82f6)`
               return (
-                <linearGradient key={cat} id={`area-grad-${cat}`} x1="0" y1="0" x2="0" y2="1">
+                <linearGradient key={cat} id={`${gradientId}-area-grad-${cat}`} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor={color} stopOpacity={0.4} />
                   <stop offset="95%" stopColor={color} stopOpacity={0.0} />
                 </linearGradient>
@@ -461,7 +481,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
           {showYAxis &&
             yGridSteps.map((step) => {
               const y = padding.top + chartH - step * chartH
-              const val = Math.round(step * maxY)
+              const val = Math.round(minY + step * (maxY - minY))
               return (
                 <text
                   key={step}
@@ -478,7 +498,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
           {/* Area Fills & Lines */}
           {seriesPaths.map(({ category, linePath, areaPath, color }) => (
             <g key={category}>
-              <path d={areaPath} fill={`url(#area-grad-${category})`} />
+              <path d={areaPath} fill={`url(#${gradientId}-area-grad-${category})`} />
               <path d={linePath} fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" />
             </g>
           ))}
@@ -511,7 +531,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                   fill="hsl(var(--background))"
                   stroke={color}
                   strokeWidth="2.5"
-                  className="transition-transform duration-100"
+                  className="motion-safe:transition-transform duration-100"
                 />
               )
             })}
@@ -570,6 +590,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
             />
           </div>
         )}
+        <ChartDataExplorer data={data} index={index} categories={categories} title={a11y.readingsLabel} unit={a11y.unit} formatValue={valueFormatter} />
       </div>
     )
   }
@@ -580,7 +601,7 @@ AreaChart.displayName = 'AreaChart'
 // Chart Component 2: BarChart (Multi-Series & Rounded)
 // ==========================================
 
-export interface BarChartProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface BarChartProps extends React.HTMLAttributes<HTMLDivElement>, ChartAccessibilityProps {
   data: any[]
   categories?: string[]
   index?: string
@@ -606,10 +627,14 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
       showYAxis = true,
       showTooltip = true,
       className,
+      title,
+      summary,
+      unit,
       ...props
     },
     ref
   ) => {
+    const a11y = useChartAccessibility({ ...props, title, summary, unit }, 'Bar chart visualization')
     const [hoverIndex, setHoverIndex] = useState<number | null>(null)
     const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null)
 
@@ -630,8 +655,7 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
     const chartW = width - padding.left - padding.right
     const chartH = height - padding.top - padding.bottom
 
-    const allValues = data.flatMap((d) => effectiveCategories.map((c) => Number(d[c]) || 0))
-    const maxY = allValues.length ? Math.max(...allValues, 10) : 100
+    const { min: minY, max: maxY } = getSeriesDomain(data, effectiveCategories)
     const yGridSteps = [0, 0.25, 0.5, 0.75, 1]
 
     const groupWidth = chartW / Math.max(data.length, 1)
@@ -642,8 +666,7 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
     return (
       <div ref={ref} className={cn('relative w-full overflow-hidden select-none', className)} {...props}>
         <svg
-          role="img"
-          aria-label={props['aria-label'] || 'Bar chart visualization'}
+          {...a11y.svgProps}
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto overflow-visible"
           onMouseLeave={() => {
@@ -651,6 +674,7 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
             setMousePos(null)
           }}
         >
+          {a11y.description}
           {/* Grid lines */}
           {showGrid &&
             yGridSteps.map((step) => {
@@ -682,7 +706,7 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                   textAnchor="end"
                   className="fill-muted-foreground/80 font-mono text-[9px]"
                 >
-                  {Math.round(step * maxY)}
+                  {Math.round(minY + step * (maxY - minY))}
                 </text>
               )
             })}
@@ -721,9 +745,11 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
 
                 {effectiveCategories.map((cat, catIdx) => {
                   const val = Number(d[cat]) || 0
-                  const bH = (val / maxY) * chartH
+                  const barEnd = ((val - minY) / (maxY - minY)) * chartH
+                  const barStart = (-minY / (maxY - minY)) * chartH
+                  const bH = Math.abs(barEnd - barStart)
                   const bX = groupX + catIdx * barWidth
-                  const bY = padding.top + chartH - bH
+                  const bY = padding.top + chartH - Math.max(barStart, barEnd)
                   const color = colors[catIdx % colors.length] || `var(--color-${cat}, #3b82f6)`
 
                   return (
@@ -735,7 +761,7 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                       height={Math.max(1, bH)}
                       fill={color}
                       rx="3"
-                      className="transition-all duration-200 hover:opacity-85"
+                      className="motion-safe:transition-all duration-200 hover:opacity-85"
                     />
                   )
                 })}
@@ -782,6 +808,7 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
             />
           </div>
         )}
+        <ChartDataExplorer data={data} index={index} categories={effectiveCategories} title={a11y.readingsLabel} unit={a11y.unit} />
       </div>
     )
   }
@@ -792,7 +819,7 @@ BarChart.displayName = 'BarChart'
 // Chart Component 3: LineChart (Cubic Spline & Dots)
 // ==========================================
 
-export interface LineChartProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface LineChartProps extends React.HTMLAttributes<HTMLDivElement>, ChartAccessibilityProps {
   data: any[]
   categories?: string[]
   index?: string
@@ -819,10 +846,14 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
       showTooltip = true,
       showDots = true,
       className,
+      title,
+      summary,
+      unit,
       ...props
     },
     ref
   ) => {
+    const a11y = useChartAccessibility({ ...props, title, summary, unit }, 'Line chart visualization')
     const [hoverIndex, setHoverIndex] = useState<number | null>(null)
     const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null)
 
@@ -840,13 +871,12 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
     const chartW = width - padding.left - padding.right
     const chartH = height - padding.top - padding.bottom
 
-    const allValues = data.flatMap((d) => effectiveCategories.map((c) => Number(d[c]) || 0))
-    const maxY = allValues.length ? Math.max(...allValues, 10) : 100
+    const { min: minY, max: maxY } = getSeriesDomain(data, effectiveCategories)
     const yGridSteps = [0, 0.25, 0.5, 0.75, 1]
 
     const getX = (i: number) =>
       padding.left + (data.length > 1 ? (i / (data.length - 1)) * chartW : chartW / 2)
-    const getY = (val: number) => padding.top + chartH - (val / maxY) * chartH
+    const getY = (val: number) => padding.top + chartH - ((val - minY) / (maxY - minY)) * chartH
 
     const lines = useMemo(() => {
       return effectiveCategories.map((cat, catIdx) => {
@@ -862,13 +892,12 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
           path,
         }
       })
-    }, [data, effectiveCategories, colors, maxY])
+    }, [data, effectiveCategories, colors, minY, maxY, showYAxis])
 
     return (
       <div ref={ref} className={cn('relative w-full overflow-hidden select-none', className)} {...props}>
         <svg
-          role="img"
-          aria-label={props['aria-label'] || 'Line chart visualization'}
+          {...a11y.svgProps}
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto overflow-visible"
           onMouseMove={(e) => {
@@ -885,6 +914,7 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
             setMousePos(null)
           }}
         >
+          {a11y.description}
           {/* Grid lines */}
           {showGrid &&
             yGridSteps.map((step) => {
@@ -918,7 +948,7 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                     fill="hsl(var(--background))"
                     stroke={color}
                     strokeWidth="2"
-                    className="transition-all duration-150"
+                    className="motion-safe:transition-all duration-150"
                   />
                 ))}
             </g>
@@ -962,6 +992,7 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
             />
           </div>
         )}
+        <ChartDataExplorer data={data} index={index} categories={effectiveCategories} title={a11y.readingsLabel} unit={a11y.unit} />
       </div>
     )
   }
@@ -972,7 +1003,7 @@ LineChart.displayName = 'LineChart'
 // Chart Component 4: PieChart & DoughnutChart
 // ==========================================
 
-export interface PieChartProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface PieChartProps extends React.HTMLAttributes<HTMLDivElement>, ChartAccessibilityProps {
   data: Array<{ label: string; value: number; color?: string; [key: string]: any }>
   innerRadius?: number
   outerRadius?: number
@@ -994,10 +1025,14 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(
       centerValue,
       showLegend = true,
       className,
+      title,
+      summary,
+      unit,
       ...props
     },
     ref
   ) => {
+    const a11y = useChartAccessibility({ ...props, title, summary, unit }, 'Pie chart visualization')
     const [hoverIndex, setHoverIndex] = useState<number | null>(null)
     const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null)
 
@@ -1053,8 +1088,7 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(
     return (
       <div ref={ref} className={cn('relative w-full flex flex-col items-center justify-center', className)} {...props}>
         <svg
-          role="img"
-          aria-label={props['aria-label'] || 'Pie chart visualization'}
+          {...a11y.svgProps}
           viewBox={`0 0 ${width} ${height}`}
           className="w-full max-w-sm h-auto overflow-visible"
           onMouseLeave={() => {
@@ -1062,12 +1096,13 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(
             setMousePos(null)
           }}
         >
+          {a11y.description}
           {slices.map((slice, i) => (
             <path
               key={i}
               d={slice.path}
               fill={slice.color}
-              className="cursor-pointer transition-transform duration-200 hover:opacity-90"
+              className="cursor-pointer motion-safe:transition-transform duration-200 hover:opacity-90"
               onMouseEnter={(e) => {
                 setHoverIndex(i)
                 const rect = e.currentTarget.ownerSVGElement?.getBoundingClientRect()
@@ -1140,6 +1175,7 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(
             ))}
           </div>
         )}
+        <ChartDataExplorer data={data} index={'label'} categories={['value']} title={a11y.readingsLabel} unit={a11y.unit} />
       </div>
     )
   }
@@ -1155,7 +1191,7 @@ DoughnutChart.displayName = 'DoughnutChart'
 // Chart Component 5: RadialBarChart (Activity & Progress Gauge)
 // ==========================================
 
-export interface RadialBarChartProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface RadialBarChartProps extends React.HTMLAttributes<HTMLDivElement>, ChartAccessibilityProps {
   data: Array<{ label: string; value: number; max?: number; color?: string }>
   centerLabel?: string
   centerValue?: string | number
@@ -1172,10 +1208,14 @@ export const RadialBarChart = React.forwardRef<HTMLDivElement, RadialBarChartPro
       strokeWidth = 12,
       showLegend = true,
       className,
+      title,
+      summary,
+      unit,
       ...props
     },
     ref
   ) => {
+    const a11y = useChartAccessibility({ ...props, title, summary, unit }, 'Radial bar chart visualization')
     const defaultColors = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b']
     const size = 280
     const center = size / 2
@@ -1185,11 +1225,11 @@ export const RadialBarChart = React.forwardRef<HTMLDivElement, RadialBarChartPro
     return (
       <div ref={ref} className={cn('relative flex flex-col items-center justify-center w-full', className)} {...props}>
         <svg
-          role="img"
-          aria-label={props['aria-label'] || 'Radial bar chart visualization'}
+          {...a11y.svgProps}
           viewBox={`0 0 ${size} ${size}`}
           className="w-full max-w-xs h-auto overflow-visible"
         >
+          {a11y.description}
           {data.map((item, index) => {
             const radius = baseRadius - index * ringSpacing
             const circumference = 2 * Math.PI * radius
@@ -1222,7 +1262,7 @@ export const RadialBarChart = React.forwardRef<HTMLDivElement, RadialBarChartPro
                   strokeDashoffset={strokeDashoffset}
                   strokeLinecap="round"
                   transform={`rotate(-90 ${center} ${center})`}
-                  className="transition-all duration-700 ease-out"
+                  className="motion-safe:transition-all duration-700 ease-out"
                 />
               </g>
             )
@@ -1271,6 +1311,7 @@ export const RadialBarChart = React.forwardRef<HTMLDivElement, RadialBarChartPro
             ))}
           </div>
         )}
+        <ChartDataExplorer data={data} index={'label'} categories={['value']} title={a11y.readingsLabel} unit={a11y.unit} />
       </div>
     )
   }
@@ -1287,7 +1328,7 @@ export interface ChartData {
   color?: string
 }
 
-export interface ChartProps {
+export interface ChartProps extends ChartAccessibilityProps {
   data: ChartData[] | any[]
   type?: 'area' | 'bar' | 'line' | 'pie' | 'doughnut' | 'radial'
   className?: string
@@ -1317,25 +1358,28 @@ const ChartRoot: React.FC<ChartProps> = ({
   data,
   type = 'area',
   className,
+  height: _height,
+  width: _width,
   categories,
   index = 'label',
   colors,
+  ...accessibility
 }) => {
   switch (type) {
     case 'area':
-      return <AreaChart data={data} categories={categories || ['value']} index={index} colors={colors} className={className} />
+      return <AreaChart data={data} categories={categories || ['value']} index={index} colors={colors} className={className} {...accessibility} />
     case 'bar':
-      return <BarChart data={data} categories={categories} index={index} colors={colors} className={className} />
+      return <BarChart data={data} categories={categories} index={index} colors={colors} className={className} {...accessibility} />
     case 'line':
-      return <LineChart data={data} categories={categories} index={index} colors={colors} className={className} />
+      return <LineChart data={data} categories={categories} index={index} colors={colors} className={className} {...accessibility} />
     case 'pie':
-      return <PieChart data={data} className={className} />
+      return <PieChart data={data} className={className} {...accessibility} />
     case 'doughnut':
-      return <DoughnutChart data={data} className={className} />
+      return <DoughnutChart data={data} className={className} {...accessibility} />
     case 'radial':
-      return <RadialBarChart data={data} className={className} />
+      return <RadialBarChart data={data} className={className} {...accessibility} />
     default:
-      return <AreaChart data={data} categories={categories || ['value']} index={index} colors={colors} className={className} />
+      return <AreaChart data={data} categories={categories || ['value']} index={index} colors={colors} className={className} {...accessibility} />
   }
 }
 ChartRoot.displayName = 'Chart'

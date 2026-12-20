@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "../../lib/utils"
 import { Portal } from "../../lib/portal"
 import { Presence } from "../../primitives/presence"
-import { useFocusTrap } from "../../lib/focus"
+import { overlayStack, OverlayScopeContext, useOverlayLayer } from "../../primitives/overlay-stack"
 import { X } from "../../icons"
 
 export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -75,53 +75,14 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
     },
     ref
   ) => {
-    const contentRef = React.useRef<HTMLDivElement | null>(null)
-    const previousActiveElement = React.useRef<HTMLElement | null>(null)
     const titleId = React.useId()
+    const { scope, setContent } = useOverlayLayer(titleId, isOpen, onClose, closeOnEscape, zIndex)
 
-    useFocusTrap(contentRef as React.RefObject<HTMLElement>, isOpen)
-
-    // Focus restoration
-    React.useEffect(() => {
-      if (isOpen) {
-        previousActiveElement.current = document.activeElement as HTMLElement | null
-      } else if (previousActiveElement.current) {
-        previousActiveElement.current.focus?.()
-        previousActiveElement.current = null
-      }
-    }, [isOpen])
-
-    React.useEffect(() => {
-      return () => {
-        if (previousActiveElement.current) {
-          previousActiveElement.current.focus?.()
-        }
-      }
-    }, [])
-
-    // Body scroll lock
-    React.useEffect(() => {
-      if (isOpen) {
-        const originalOverflow = document.body.style.overflow
-        document.body.style.overflow = "hidden"
-        return () => {
-          document.body.style.overflow = originalOverflow
-        }
-      }
-    }, [isOpen])
-
-    // Escape key
-    React.useEffect(() => {
-      if (!isOpen || !closeOnEscape) return
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
-          e.preventDefault()
-          onClose()
-        }
-      }
-      window.addEventListener("keydown", handleKeyDown)
-      return () => window.removeEventListener("keydown", handleKeyDown)
-    }, [isOpen, closeOnEscape, onClose])
+    const setRef = React.useCallback((node: HTMLDivElement | null) => {
+      setContent(node)
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
+    }, [ref, setContent])
 
     const ariaLabelledby = props["aria-labelledby"] || (title ? titleId : undefined)
     const ariaLabel = props["aria-label"] || (!ariaLabelledby && !title ? "Dialog" : undefined)
@@ -133,7 +94,7 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
           <div
             aria-hidden="true"
             onClick={() => {
-              if (closeOnOverlayClick) onClose()
+              if (closeOnOverlayClick && overlayStack.isTop(titleId)) onClose()
             }}
             data-state={isOpen ? "open" : "closed"}
             className={cn(
@@ -142,18 +103,15 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
               overlayBlur ? "backdrop-blur-xs" : ""
             )}
             style={{
-              zIndex,
+              zIndex: scope.zIndex,
               backgroundColor: overlayColor || undefined,
             }}
           />
 
           {/* Modal Dialog Content */}
           <div
-            ref={(node) => {
-              contentRef.current = node
-              if (typeof ref === "function") ref(node)
-              else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node
-            }}
+            ref={setRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby={ariaLabelledby}
@@ -170,7 +128,7 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
               className
             )}
             style={{
-              zIndex: zIndex + 1,
+              zIndex: scope.zIndex + 1,
               borderRadius,
               ...(backgroundColor || color ? { backgroundColor: backgroundColor || color } : {}),
               ...(borderColor ? { borderColor } : {}),
@@ -204,7 +162,7 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
             )}
 
             {/* Content */}
-            <div className="p-6">{children}</div>
+            <div className="p-6"><OverlayScopeContext.Provider value={scope}>{children}</OverlayScopeContext.Provider></div>
 
             {/* Optional Footer */}
             {footer && (

@@ -44,12 +44,14 @@ export interface DataTableProps<T> {
   selectable?: boolean
   selectedRows?: (string | number)[]
   onSelectionChange?: (selectedRows: (string | number)[]) => void
+  /** Unique string or finite number. Rows without a unique key cannot be selected. */
   rowKey?: keyof T | ((item: T, index: number) => string | number)
   pagination?: boolean
   pageSize?: number
   pageSizeOptions?: number[]
   striped?: boolean
   hoverable?: boolean
+  /** Virtualization displays all matching client-side rows and disables pagination. */
   virtualized?: boolean
   rowHeight?: number
   loading?: boolean
@@ -124,15 +126,21 @@ export function DataTable<T extends Record<string, any>>({
 
   const selectedRows = controlledSelectedRows ?? internalSelectedRows
 
-  const getRowId = React.useCallback(
-    (item: T, index: number): string | number => {
-      if (typeof rowKey === "function") {
-        return rowKey(item, index)
-      }
-      return item[rowKey] ?? index
-    },
-    [rowKey]
-  )
+  const indexedData = React.useMemo(() => {
+    const keys = new Map<string | number, number>()
+    const rows = data.map((item, index) => {
+      const value: unknown = typeof rowKey === "function" ? rowKey(item, index) : item[rowKey]
+      const id = (typeof value === "string" && value.length > 0) || (typeof value === "number" && Number.isFinite(value))
+        ? value
+        : undefined
+      if (id !== undefined) keys.set(id, (keys.get(id) ?? 0) + 1)
+      return { item, index, id }
+    })
+    return rows.map(({ item, index, id }) => {
+      const uniqueId = id !== undefined && keys.get(id) === 1 ? id : undefined
+      return { item, id: uniqueId, key: uniqueId === undefined ? `index:${index}` : `${typeof uniqueId}:${uniqueId}` }
+    })
+  }, [data, rowKey])
 
   const handleSelectionChange = React.useCallback(
     (newSelected: (string | number)[]) => {
@@ -147,16 +155,16 @@ export function DataTable<T extends Record<string, any>>({
   // 1. Filtering
   const filteredData = React.useMemo(() => {
     if (!searchable || !searchTerm.trim()) {
-      return data
+      return indexedData
     }
     const lower = searchTerm.toLowerCase().trim()
-    return data.filter((item) =>
+    return indexedData.filter(({ item }) =>
       Object.values(item).some((val) => {
         if (val === null || val === undefined) return false
         return String(val).toLowerCase().includes(lower)
       })
     )
-  }, [data, searchable, searchTerm])
+  }, [indexedData, searchable, searchTerm])
 
   // 2. Sorting
   const sortedData = React.useMemo(() => {
@@ -164,7 +172,7 @@ export function DataTable<T extends Record<string, any>>({
 
     const colDef = columns.find((c) => c.key === sortColumn)
 
-    return [...filteredData].sort((a, b) => {
+    return [...filteredData].sort(({ item: a }, { item: b }) => {
       if (colDef?.sortFn) {
         const res = colDef.sortFn(a, b)
         return sortDirection === "asc" ? res : -res
@@ -192,11 +200,13 @@ export function DataTable<T extends Record<string, any>>({
   // 3. Pagination
   const totalPages = Math.max(1, Math.ceil(sortedData.length / pageSize))
 
+  const visiblePage = Math.min(currentPage, totalPages)
+
   const paginatedData = React.useMemo(() => {
     if (!pagination || virtualized) return sortedData
-    const startIndex = (currentPage - 1) * pageSize
+    const startIndex = (visiblePage - 1) * pageSize
     return sortedData.slice(startIndex, startIndex + pageSize)
-  }, [sortedData, pagination, virtualized, currentPage, pageSize])
+  }, [sortedData, pagination, virtualized, visiblePage, pageSize])
 
   // Virtualizer setup
   const scrollContainerRef = React.useRef<HTMLDivElement | null>(null)
@@ -209,8 +219,8 @@ export function DataTable<T extends Record<string, any>>({
 
   // Selection handlers
   const currentItemIds = React.useMemo(
-    () => paginatedData.map((item, idx) => getRowId(item, idx)),
-    [paginatedData, getRowId]
+    () => paginatedData.flatMap(({ id }) => id === undefined ? [] : [id]),
+    [paginatedData]
   )
 
   const isAllSelected =
@@ -262,6 +272,7 @@ export function DataTable<T extends Record<string, any>>({
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
               <input
                 type="text"
+                aria-label="Search table"
                 placeholder="Search table..."
                 value={searchTerm}
                 onChange={(e) => {
@@ -302,7 +313,7 @@ export function DataTable<T extends Record<string, any>>({
             selectable={selectable}
             isAllSelected={isAllSelected}
             isPartiallySelected={isPartiallySelected}
-            onToggleSelectAll={handleToggleSelectAll}
+            onToggleSelectAll={currentItemIds.length ? handleToggleSelectAll : undefined}
           />
 
           <TableBody>
@@ -339,18 +350,17 @@ export function DataTable<T extends Record<string, any>>({
               <>
                 <tr style={{ height: `${virtualizer.virtualItems[0]?.start ?? 0}px` }} />
                 {virtualizer.virtualItems.map((virtualRow) => {
-                  const item = sortedData[virtualRow.index]
-                  const id = getRowId(item, virtualRow.index)
-                  const isSelected = selectedRows.includes(id)
+                  const { item, id, key } = sortedData[virtualRow.index]
+                  const isSelected = id !== undefined && selectedRows.includes(id)
                   return (
                     <DataTableRow
-                      key={id}
+                      key={key}
                       item={item}
                       index={virtualRow.index}
                       columns={columns}
                       selectable={selectable}
                       isSelected={isSelected}
-                      onToggleSelect={() => handleToggleRow(id)}
+                      onToggleSelect={id === undefined ? undefined : () => handleToggleRow(id)}
                       onClick={onRowClick ? () => onRowClick(item) : undefined}
                     />
                   )
@@ -366,18 +376,17 @@ export function DataTable<T extends Record<string, any>>({
                 />
               </>
             ) : (
-              paginatedData.map((item, index) => {
-                const id = getRowId(item, index)
-                const isSelected = selectedRows.includes(id)
+              paginatedData.map(({ item, id, key }, index) => {
+                const isSelected = id !== undefined && selectedRows.includes(id)
                 return (
                   <DataTableRow
-                    key={id}
+                    key={key}
                     item={item}
                     index={index}
                     columns={columns}
                     selectable={selectable}
                     isSelected={isSelected}
-                    onToggleSelect={() => handleToggleRow(id)}
+                    onToggleSelect={id === undefined ? undefined : () => handleToggleRow(id)}
                     onClick={onRowClick ? () => onRowClick(item) : undefined}
                   />
                 )
@@ -390,7 +399,7 @@ export function DataTable<T extends Record<string, any>>({
       {/* Pagination Controls */}
       {pagination && !virtualized && sortedData.length > 0 && (
         <DataTablePagination
-          currentPage={currentPage}
+          currentPage={visiblePage}
           totalPages={totalPages}
           totalRecords={sortedData.length}
           pageSize={pageSize}
@@ -423,7 +432,8 @@ export const DataTableHeader = <T extends Record<string, any>>({
         {selectable && (
           <TableHead scope="col" className="w-10 px-4">
             <Checkbox
-              checked={isAllSelected}
+              checked={isPartiallySelected ? "indeterminate" : isAllSelected}
+              disabled={!onToggleSelectAll}
               aria-label="Select all rows"
               onChange={onToggleSelectAll}
               className={cn(isPartiallySelected && "opacity-70")}
@@ -507,6 +517,8 @@ export const DataTableRow = <T extends Record<string, any>>({
         >
           <Checkbox
             checked={isSelected}
+            disabled={!onToggleSelect}
+            onClick={(event) => event.stopPropagation()}
             aria-label={`Select row ${index + 1}`}
             onChange={() => onToggleSelect?.()}
           />

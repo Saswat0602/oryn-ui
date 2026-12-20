@@ -6,7 +6,7 @@ import { cn } from "../../lib/utils"
 import { Portal } from "../../lib/portal"
 import { Slot } from "../../lib/slot"
 import { Presence } from "../../primitives/presence"
-import { useFocusTrap } from "../../lib/focus"
+import { overlayStack, OverlayScopeContext, useOverlayLayer } from "../../primitives/overlay-stack"
 import { useControllableState } from "../../lib/use-controllable-state"
 
 interface DialogContextValue {
@@ -117,11 +117,11 @@ export interface DialogOverlayProps extends React.HTMLAttributes<HTMLDivElement>
 
 export const DialogOverlay = React.forwardRef<HTMLDivElement, DialogOverlayProps>(
   ({ className, onClick, ...props }, ref) => {
-    const { open, setOpen } = useDialogContext()
+    const { open, setOpen, titleId } = useDialogContext()
 
     const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
       onClick?.(e)
-      if (!e.defaultPrevented) {
+      if (!e.defaultPrevented && overlayStack.isTop(titleId)) {
         setOpen(false)
       }
     }
@@ -183,60 +183,19 @@ export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement>
 export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
   ({ className, children, showCloseButton = true, ...props }, forwardedRef) => {
     const { open, setOpen, titleId, descriptionId, triggerRef } = useDialogContext()
-    const contentRef = React.useRef<HTMLDivElement | null>(null)
-
-    useFocusTrap(contentRef as React.RefObject<HTMLElement>, open)
-
-    // Body scroll lock with scrollbar compensation
-    React.useEffect(() => {
-      if (open) {
-        const originalOverflow = document.body.style.overflow
-        const originalPaddingRight = document.body.style.paddingRight
-        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
-
-        document.body.style.overflow = "hidden"
-        if (scrollbarWidth > 0) {
-          document.body.style.paddingRight = `${scrollbarWidth}px`
-        }
-
-        return () => {
-          document.body.style.overflow = originalOverflow
-          document.body.style.paddingRight = originalPaddingRight
-        }
-      }
-    }, [open])
-
-    // Focus restore to trigger on close
-    const prevOpenRef = React.useRef(open)
-    React.useEffect(() => {
-      if (prevOpenRef.current && !open) {
-        triggerRef.current?.focus()
-      }
-      prevOpenRef.current = open
-    }, [open, triggerRef])
-
-    // Escape key
-    React.useEffect(() => {
-      if (!open) return
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
-          e.preventDefault()
-          setOpen(false)
-        }
-      }
-      window.addEventListener("keydown", handleKeyDown)
-      return () => window.removeEventListener("keydown", handleKeyDown)
-    }, [open, setOpen])
+    const { scope, setContent } = useOverlayLayer(titleId, open, () => setOpen(false), true, 50, triggerRef)
+    const setRef = React.useCallback((node: HTMLDivElement | null) => {
+      setContent(node)
+      if (typeof forwardedRef === "function") forwardedRef(node)
+      else if (forwardedRef) forwardedRef.current = node
+    }, [forwardedRef, setContent])
 
     return (
       <DialogPortal>
-        <DialogOverlay />
+        <DialogOverlay style={{ zIndex: scope.zIndex }} />
         <div
-          ref={(node) => {
-            contentRef.current = node
-            if (typeof forwardedRef === "function") forwardedRef(node)
-            else if (forwardedRef) (forwardedRef as React.MutableRefObject<HTMLDivElement | null>).current = node
-          }}
+          ref={setRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-labelledby={props["aria-labelledby"] || titleId}
@@ -248,8 +207,9 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
             className
           )}
           {...props}
+          style={{ zIndex: scope.zIndex + 1, ...props.style }}
         >
-          {children}
+          <OverlayScopeContext.Provider value={scope}>{children}</OverlayScopeContext.Provider>
           {showCloseButton && (
             <button
               type="button"

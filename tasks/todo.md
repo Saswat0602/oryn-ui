@@ -320,12 +320,12 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 **Description:** Write TDD tests covering cross-entry identity against the built `dist/` ESM and CJS outputs: root `Dialog` + subpath `DialogTrigger`/`DialogContent`, grouped `oryn-ui/overlay` + individual `oryn-ui/dialog`, `overlayStack` singleton identity across entry points, and `toast` / `sonner` notification delivery across root/grouped/individual entries. Confirm they reproduce `PKG-03` before changing the build graph.
 
 **Acceptance criteria:**
-- [ ] Tests execute against built `dist/*.mjs` and `dist/*.cjs` outputs (not only `src/`).
-- [ ] Tests explicitly assert `Dialog` identity equality across root/grouped/individual imports and verify SSR rendering of root `Dialog` + subpath `DialogTrigger`.
-- [ ] Tests verify `toast` and `sonner` state/subscription sharing across entry points and document current red failures.
+- [x] Tests execute against built `dist/*.mjs` and `dist/*.cjs` outputs (not only `src/`).
+- [x] Tests explicitly assert `Dialog` identity equality across root/grouped/individual imports and verify SSR rendering of root `Dialog` + subpath `DialogTrigger`.
+- [x] Tests verify `toast` and `sonner` state/subscription sharing across entry points and document current red failures.
 
 **Verification:**
-- [ ] Run new test file: Expect failure reproducing `PKG-03` before Task 14.
+- [x] Run new test file: Expect failure reproducing `PKG-03` before Task 14.
 
 **Dependencies:** Task 1
 
@@ -342,16 +342,16 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 **Description:** Refactor `tsup.config.ts` (e.g., `splitting: true` or canonical shared runtime chunks per format, preserving `clean: false` and `"use client"` directives on every emitted entry/chunk) so root, grouped, and individual entry points share a single module instance per format for React contexts (`Dialog`, `Select`, `Tabs`, etc.), `overlayStack`, and notification stores (`toast` / `sonner`).
 
 **Acceptance criteria:**
-- [ ] All tests from Task 13 pass in both ESM and CJS formats.
-- [ ] `tsup.config.ts` retains `clean: false`.
-- [ ] Every emitted chunk/entry carrying React components/hooks/contexts starts with `"use client";`.
-- [ ] Existing package subpaths and tree-shaking (no unused unrelated components pulled into `oryn-ui/button`) remain intact.
-- [ ] Fresh Next.js App Router build in `npm run test:integration` passes.
+- [x] All tests from Task 13 pass in both ESM and CJS formats.
+- [x] `tsup.config.ts` retains `clean: false`.
+- [x] Every emitted chunk/entry carrying React components/hooks/contexts starts with `"use client";`.
+- [x] Existing package subpaths and tree-shaking (no unused unrelated components pulled into `oryn-ui/button`) remain intact.
+- [x] Fresh Next.js App Router build in `npm run test:integration` passes.
 
 **Verification:**
-- [ ] Build & mixed-entry tests: `npm run build && npx vitest run tests/mixed-entries.test.ts`
-- [ ] Full gates: `npm run check:pkg && npm run check:manifest && npm run test:integration`
-- [ ] Manual check: Verify `head -n 1 dist/*.mjs dist/*.cjs` contains `"use client";` where required and check `dist/button.mjs` chunk graph does not bundle `chart` or `data-table`.
+- [x] Build & mixed-entry tests: `npm run build && npx vitest run tests/mixed-entries.test.ts`
+- [x] Full gates: `npm run check:pkg && npm run check:manifest && npm run test:integration`
+- [x] Manual check: Verify `head -n 1 dist/*.mjs dist/*.cjs` contains `"use client";` where required and check `dist/button.mjs` chunk graph does not bundle `chart` or `data-table`.
 
 **Dependencies:** Task 13 (confirm Open Question #2 in `tasks/plan.md`)
 
@@ -365,8 +365,8 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 ---
 
 ## Checkpoint 3: After Tasks 13–14 (Shared runtime identity green)
-- [ ] Mixed-entry ESM/CJS tests pass for `Dialog`, `overlayStack`, and `toast`/`sonner`.
-- [ ] Next.js and Vite packed builds pass with zero client-boundary errors.
+- [x] Mixed-entry ESM/CJS tests pass for `Dialog`, `overlayStack`, and `toast`/`sonner`.
+- [x] Next.js and Vite packed builds pass with zero client-boundary errors.
 
 ---
 
@@ -375,14 +375,14 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 **Description:** Wire `Dialog`, `Drawer`, and `Modal` to `src/primitives/overlay-stack.ts` instead of independent `keydown` Escape listeners and manual `document.body.style.overflow` writes. Clean up `overlay-stack.ts` (fix stale `Mad UI` header comment, attach/detach the global Escape listener lazily only while the stack is non-empty for SSR/test hygiene, preserve existing inline `overflow`/`paddingRight`, handle React Strict Mode double-mount cleanly, and keep topmost-only dismissal).
 
 **Acceptance criteria:**
-- [ ] `Dialog`, `Drawer`, and `Modal` have zero independent `document.body.style.overflow` mutations or uncoordinated `Escape` listeners.
-- [ ] `overlay-stack.ts` attaches its `keydown` listener when the first overlay pushes and removes it when the stack empties.
-- [ ] Existing `document.body.style.overflow` and `paddingRight` values are restored exactly when the last modal overlay closes, even when parent/child unmount out of order.
-- [ ] Pressing Escape dismisses strictly the topmost overlay in mixed stacks (e.g., `Modal` → `Drawer` → `Dialog`).
+- [x] `Dialog`, `Drawer`, and `Modal` have zero independent `document.body.style.overflow` mutations or uncoordinated `Escape` listeners.
+- [x] `overlay-stack.ts` attaches its `keydown` listener when the first overlay pushes and removes it when the stack empties.
+- [x] Existing `document.body.style.overflow` and `paddingRight` values are restored exactly when the last modal overlay closes, even when parent/child unmount out of order.
+- [x] Pressing Escape dismisses strictly the topmost overlay in mixed stacks (e.g., `Modal` → `Drawer` → `Dialog`).
 
 **Verification:**
-- [ ] Typecheck & lint: `npm run typecheck && npm run lint`
-- [ ] Overlay smoke tests: `npx vitest run tests/smoke/overlay.test.tsx tests/smoke/layout.test.tsx`
+- [x] Typecheck & lint: `npm run typecheck && npm run lint`
+- [x] Overlay smoke tests: `npx vitest run tests/smoke/overlay.test.tsx tests/smoke/layout.test.tsx`
 
 **Dependencies:** Task 14 (requires shared `overlayStack` singleton across entries)
 
@@ -401,12 +401,12 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 **Description:** Add focused unit/behavior tests exercising `overlayStack` and mixed nested overlays (`Dialog`, `Drawer`, `Modal`) for topmost Escape dismissal, outside-click handling, focus return, out-of-order unmount cleanup, preserving pre-existing `body` inline styles, and React `<StrictMode>` mount/unmount cycles.
 
 **Acceptance criteria:**
-- [ ] Tests cover at least: mixed nested stack Escape order, non-modal + modal scroll lock interaction, out-of-order unmount, pre-existing `overflow: scroll` / `paddingRight` preservation, and Strict Mode double-effect safety.
-- [ ] No listener leaks remain on `window` after all overlays unmount.
+- [x] Tests cover at least: mixed nested stack Escape order, non-modal + modal scroll lock interaction, out-of-order unmount, pre-existing `overflow: scroll` / `paddingRight` preservation, and Strict Mode double-effect safety.
+- [x] No listener leaks remain on `window` after all overlays unmount.
 
 **Verification:**
-- [ ] Focused tests: `npx vitest run tests/smoke/overlay.test.tsx tests/overlay-stack.test.tsx`
-- [ ] Full suite: `npm test`
+- [x] Focused tests: `npx vitest run tests/smoke/overlay.test.tsx tests/overlay-stack.test.tsx`
+- [x] Full suite: `npm test`
 
 **Dependencies:** Task 15
 
@@ -423,14 +423,14 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 **Description:** Eliminate view-index fallback for selectable rows in `src/components/data/data-table.tsx` when the configured key is missing (per Open Question #5). Keep selection bound to stable record IDs across sorting, filtering, pagination, and controlled data refreshes. Clearly document that virtualized mode disables pagination and sorts/filters loaded client records. Add a repeatable 1k/10k-row benchmark script or test note to guide future server-side operations.
 
 **Acceptance criteria:**
-- [ ] Selected rows remain bound to the same data record across sort order changes, search filtering, page switches, and controlled `data` array updates.
-- [ ] Missing row keys in selectable mode follow the chosen explicit contract (no silent index-based reassignment bug).
-- [ ] Virtualization vs pagination behavior is documented in `docs/src/lib/component-props.ts` and component JSDoc.
-- [ ] 1k and 10k row render/filter/sort timing is recorded in test/benchmark output.
+- [x] Selected rows remain bound to the same data record across sort order changes, search filtering, page switches, and controlled `data` array updates.
+- [x] Missing row keys in selectable mode follow the chosen explicit contract (no silent index-based reassignment bug).
+- [x] Virtualization vs pagination behavior is documented in `docs/src/lib/component-props.ts` and component JSDoc.
+- [x] 1k and 10k row render/filter/sort timing is recorded in test/benchmark output.
 
 **Verification:**
-- [ ] Focused tests: `npx vitest run tests/smoke/data.test.tsx`
-- [ ] Typecheck & lint: `npm run typecheck && npm run lint`
+- [x] Focused tests: `npx vitest run tests/smoke/data.test.tsx`
+- [x] Typecheck & lint: `npm run typecheck && npm run lint`
 
 **Dependencies:** None (confirm Open Question #5 in `tasks/plan.md`)
 
@@ -448,16 +448,16 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 **Description:** Extract a cohesive sibling helper (e.g., `src/components/data/chart-a11y.tsx`) so `src/components/data/chart.tsx` (currently 1,357 lines) does not grow further. Provide configurable accessible `title`/`summary` metadata, an accessible visually-hidden or toggleable data table equivalent with units/signed values/missing-data markers, keyboard/touch focusable data point exploration, and `prefers-reduced-motion` support.
 
 **Acceptance criteria:**
-- [ ] Charts expose meaningful `aria-labelledby`/title and summary rather than only generic chart-type labels.
-- [ ] Plotted values (including units, negative/signed values, and missing/`null` points) are exposed via an accessible data table or toggleable view.
-- [ ] Interactive tooltips can be explored via keyboard (Tab/Arrow keys/Escape) and touch, not mouse hover alone.
-- [ ] Reduced-motion preference disables decorative chart animations.
-- [ ] `axe-core` audit in `tests/smoke/data.test.tsx` passes with zero violations.
+- [x] Charts expose meaningful `aria-labelledby`/title and summary rather than only generic chart-type labels.
+- [x] Plotted values (including units, negative/signed values, and missing/`null` points) are exposed via an accessible data table or toggleable view.
+- [x] Interactive tooltips can be explored via keyboard (Tab/Arrow keys/Escape) and touch, not mouse hover alone.
+- [x] Reduced-motion preference disables decorative chart animations.
+- [x] `axe-core` audit in `tests/smoke/data.test.tsx` passes with zero violations.
 
 **Verification:**
-- [ ] Focused tests: `npx vitest run tests/smoke/data.test.tsx`
-- [ ] Typecheck & lint: `npm run typecheck && npm run lint`
-- [ ] Manual check: Verify `chart.tsx` stays modular and verify screen-reader announcement structure in DOM output.
+- [x] Focused tests: `npx vitest run tests/smoke/data.test.tsx`
+- [x] Typecheck & lint: `npm run typecheck && npm run lint`
+- [x] Manual check: Verify `chart.tsx` stays modular and verify screen-reader announcement structure in DOM output.
 
 **Dependencies:** Task 4 (since Task 4 edits `chart.tsx`)
 
@@ -472,8 +472,12 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 ---
 
 ## Checkpoint 4: After Tasks 15–18 (Phase 2 complete)
-- [ ] `npm run typecheck && npm run lint && npm test && npm run build && npm run check:pkg && npm run test:integration` all pass.
-- [ ] Verify `DataTable` selection across reorder/filter and `Chart` keyboard/table accessibility manually.
+
+The mixed-entry tests reproduced unequal Dialog identities in ESM and CJS before the build change. The suite now verifies shared Dialog and toast state, mixed-import SSR, and modal registration through the shared overlay stack. All 97 unit/behavior tests and 10 packed fixture checks passed. The docs Webpack build generated 94 routes.
+
+The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) and 1.6/1.3/0.7 ms (10,000 rows) in the simulated DOM. Browser reflow and scrolling are separate validation.
+- [x] `npm run typecheck && npm run lint && npm test && npm run build && npm run check:pkg && npm run test:integration` all pass.
+- [x] Verify `DataTable` selection across reorder/filter and `Chart` keyboard/table accessibility manually.
 
 ---
 

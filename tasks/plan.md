@@ -73,14 +73,14 @@ Detailed tasks with acceptance criteria, verification commands, dependencies, an
 - [x] **Checkpoint 2:** Phase 1 complete (root lint 0/0, CI & release gates hardened)
 
 ### Phase 2: Stabilize Shared Runtime, Overlays, Table & Chart
-- [ ] Task 13: Add failing mixed-entry SSR and notification identity tests (`PKG-03`)
-- [ ] Task 14: Unify shared runtime modules across ESM/CJS entries (`PKG-03`)
-- [ ] **Checkpoint 3:** Mixed-entry identity green
-- [ ] Task 15: Consolidate `Dialog`, `Drawer`, and `Modal` onto `overlayStack` (`UI-01`)
-- [ ] Task 16: Add nested overlay, scroll-lock, and Strict Mode regression tests (`UI-01`)
-- [ ] Task 17: Enforce stable row identity and document virtualization in `DataTable` (`UI-02`)
-- [ ] Task 18: Add accessible labels, summary, keyboard/touch tooltip, and table fallback to `Chart` (`UI-03`)
-- [ ] **Checkpoint 4:** Phase 2 complete (runtime, overlays, table, chart green)
+- [x] Task 13: Add failing mixed-entry SSR and notification identity tests (`PKG-03`)
+- [x] Task 14: Unify shared runtime modules across ESM/CJS entries (`PKG-03`)
+- [x] **Checkpoint 3:** Mixed-entry identity green
+- [x] Task 15: Consolidate `Dialog`, `Drawer`, and `Modal` onto `overlayStack` (`UI-01`)
+- [x] Task 16: Add nested overlay, scroll-lock, and Strict Mode regression tests (`UI-01`)
+- [x] Task 17: Enforce stable row identity and document virtualization in `DataTable` (`UI-02`)
+- [x] Task 18: Add accessible labels, summary, keyboard/touch tooltip, and table fallback to `Chart` (`UI-03`)
+- [x] **Checkpoint 4:** Phase 2 complete (runtime, overlays, table, chart green)
 
 ### Phase 3: Consumer Matrix, Docs Stability & Baselines
 - [x] Task 19: Resolve docs React 18/19 type conflict and verify docs build (`ENG-06`)

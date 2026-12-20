@@ -1462,11 +1462,18 @@ export const COMPONENT_PROPS: Record<string, ComponentProp[]> = {
       description: 'Initial number of records displayed per page'
     },
     {
+      name: 'rowKey',
+      type: 'keyof T | ((item: T, index: number) => string | number)',
+      required: false,
+      default: 'id',
+      description: 'Unique record key. The callback index is the original input position. Rows with missing or duplicate keys cannot be selected.'
+    },
+    {
       name: 'virtualized',
       type: 'boolean',
       required: false,
       default: false,
-      description: 'Enables high-performance zero-dependency windowed rendering for large datasets'
+      description: 'Virtualizes all loaded, filtered and sorted rows. Pagination is disabled in this mode.'
     },
     {
       name: 'onRowClick',
@@ -1477,6 +1484,24 @@ export const COMPONENT_PROPS: Record<string, ComponentProp[]> = {
   ],
 
   chart: [
+    {
+      name: 'title',
+      type: 'string',
+      required: false,
+      description: 'Accessible chart name displayed to assistive technology.'
+    },
+    {
+      name: 'summary',
+      type: 'string',
+      required: false,
+      description: 'Short description of the main result or comparison.'
+    },
+    {
+      name: 'unit',
+      type: 'string',
+      required: false,
+      description: 'Unit appended to numeric data readings. The point explorer supports Arrow keys and Escape.'
+    },
     {
       name: 'type',
       type: "'bar' | 'line' | 'pie' | 'doughnut'",

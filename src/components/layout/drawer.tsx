@@ -5,7 +5,7 @@ import { X } from "../../icons"
 import { cn } from "../../lib/utils"
 import { Portal } from "../../lib/portal"
 import { Presence } from "../../primitives/presence"
-import { useFocusTrap } from "../../lib/focus"
+import { overlayStack, OverlayScopeContext, useOverlayLayer } from "../../primitives/overlay-stack"
 
 export interface DrawerProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Whether the drawer is open */
@@ -71,53 +71,8 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
     },
     forwardedRef
   ) => {
-    const contentRef = React.useRef<HTMLDivElement | null>(null)
-    const previousActiveElement = React.useRef<HTMLElement | null>(null)
     const titleId = React.useId()
-
-    useFocusTrap(contentRef as React.RefObject<HTMLElement>, isOpen)
-
-    // Focus restoration
-    React.useEffect(() => {
-      if (isOpen) {
-        previousActiveElement.current = document.activeElement as HTMLElement | null
-      } else if (previousActiveElement.current) {
-        previousActiveElement.current.focus?.()
-        previousActiveElement.current = null
-      }
-    }, [isOpen])
-
-    React.useEffect(() => {
-      return () => {
-        if (previousActiveElement.current) {
-          previousActiveElement.current.focus?.()
-        }
-      }
-    }, [])
-
-    // Body scroll lock
-    React.useEffect(() => {
-      if (isOpen) {
-        const originalOverflow = document.body.style.overflow
-        document.body.style.overflow = "hidden"
-        return () => {
-          document.body.style.overflow = originalOverflow
-        }
-      }
-    }, [isOpen])
-
-    // Escape key
-    React.useEffect(() => {
-      if (!isOpen || !closeOnEscape) return
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
-          e.preventDefault()
-          onClose?.()
-        }
-      }
-      window.addEventListener("keydown", handleKeyDown)
-      return () => window.removeEventListener("keydown", handleKeyDown)
-    }, [isOpen, closeOnEscape, onClose])
+    const { scope, setContent } = useOverlayLayer(titleId, isOpen, () => onClose?.(), closeOnEscape, 60)
 
     const getSizeClasses = () => {
       if (width && (position === "left" || position === "right")) {
@@ -137,6 +92,12 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
     }
 
     const sizeProps = getSizeClasses()
+    const setRef = React.useCallback((node: HTMLDivElement | null) => {
+      setContent(node)
+      if (typeof forwardedRef === "function") forwardedRef(node)
+      else if (forwardedRef) forwardedRef.current = node
+    }, [forwardedRef, setContent])
+
     const ariaLabelledby = props["aria-labelledby"] || (title ? titleId : undefined)
     const ariaLabel = props["aria-label"] || (!ariaLabelledby && !title ? "Drawer" : undefined)
 
@@ -147,8 +108,9 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
             <div
               aria-hidden="true"
               onClick={() => {
-                if (closeOnOverlayClick) onClose?.()
+                if (closeOnOverlayClick && overlayStack.isTop(titleId)) onClose?.()
               }}
+              style={{ zIndex: scope.zIndex }}
               data-state={isOpen ? "open" : "closed"}
               className={cn(
                 "fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs duration-300",
@@ -158,11 +120,8 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
             />
           )}
           <div
-            ref={(node) => {
-              contentRef.current = node
-              if (typeof forwardedRef === "function") forwardedRef(node)
-              else if (forwardedRef) (forwardedRef as React.MutableRefObject<HTMLDivElement | null>).current = node
-            }}
+            ref={setRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby={ariaLabelledby}
@@ -178,6 +137,7 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
             style={{
               ...sizeProps,
               ...style,
+              zIndex: scope.zIndex + 1,
             }}
             {...props}
           >
@@ -197,7 +157,7 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
               </button>
             )}
             <div className={cn("p-6 h-full overflow-y-auto", showCloseButton ? "pt-14" : "")}>
-              {children}
+              <OverlayScopeContext.Provider value={scope}>{children}</OverlayScopeContext.Provider>
             </div>
           </div>
         </Portal>

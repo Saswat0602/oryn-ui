@@ -237,3 +237,76 @@ describe('Data Display Domain Smoke & Accessibility Suite', () => {
   })
 })
 
+
+describe('DataTable record selection', () => {
+  const columns = [{ key: 'name', header: 'Service' }]
+  const data = [{ key: 'b', name: 'Beta' }, { key: 'a', name: 'Alpha' }]
+  const rowKey = (item: (typeof data)[number]) => item.key
+
+  it('keeps a selected record through sorting, filtering, pagination and refreshed data', () => {
+    const { getByRole, getByLabelText, getByText, rerender } = render(
+      <DataTable data={data} columns={columns} rowKey={rowKey} selectable pageSize={1} />
+    )
+    fireEvent.click(getByRole('checkbox', { name: 'Select row 1' }))
+    expect(getByRole('checkbox', { name: 'Select row 1' }).getAttribute('aria-checked')).toBe('true')
+
+    fireEvent.click(getByText('Service'))
+    expect(getByText('Alpha')).toBeDefined()
+    expect(getByRole('checkbox', { name: 'Select row 1' }).getAttribute('aria-checked')).toBe('false')
+    fireEvent.click(getByRole('button', { name: 'Next page' }))
+    expect(getByText('Beta')).toBeDefined()
+    expect(getByRole('checkbox', { name: 'Select row 1' }).getAttribute('aria-checked')).toBe('true')
+
+    fireEvent.change(getByLabelText('Search table'), { target: { value: 'Beta' } })
+    rerender(<DataTable data={[...data].reverse().map((row) => ({ ...row }))} columns={columns} rowKey={rowKey} selectable pageSize={1} />)
+    expect(getByRole('checkbox', { name: 'Select row 1' }).getAttribute('aria-checked')).toBe('true')
+  })
+
+  it('disables selection for missing and duplicate keys', () => {
+    const { getAllByRole } = render(
+      <DataTable data={[{ id: 'same', name: 'Alpha' }, { id: 'same', name: 'Beta' }, { name: 'Gamma' }]} columns={columns} selectable />
+    )
+    expect(getAllByRole('checkbox').every((checkbox) => checkbox.hasAttribute('disabled'))).toBe(true)
+  })
+
+  it.each([1000, 10000])('records virtualized render, filter, and sort timings for %i rows', (count) => {
+    const rows = Array.from({ length: count }, (_, id) => ({ id, name: `Service ${count - id}` }))
+    const start = performance.now()
+    const { getByLabelText, getByText } = render(<DataTable data={rows} columns={columns} virtualized />)
+    const mounted = performance.now()
+    fireEvent.change(getByLabelText('Search table'), { target: { value: 'Service 1' } })
+    const filtered = performance.now()
+    fireEvent.click(getByText('Service'))
+    const sorted = performance.now()
+    console.info(`DataTable ${count} rows: mount ${(mounted - start).toFixed(1)}ms, filter ${(filtered - mounted).toFixed(1)}ms, sort ${(sorted - filtered).toFixed(1)}ms`)
+  })
+})
+
+it('exposes a titled chart with keyboard, touch, and table alternatives', async () => {
+  const { container, getByRole, getByText, queryByText } = render(
+    <Chart
+      title="Monthly margin"
+      summary="Margin went below zero in February."
+      unit="%"
+      data={[{ label: 'Jan', value: 2 }, { label: 'Feb', value: -3 }, { label: 'Mar', value: null }]}
+    />
+  )
+  const chart = getByRole('img', { name: 'Monthly margin' })
+  const descriptionId = chart.getAttribute('aria-describedby')
+  expect(document.getElementById(descriptionId!)?.textContent).toBe('Margin went below zero in February.')
+  const explore = getByRole('button', { name: 'Explore chart points' })
+  fireEvent.click(explore)
+  fireEvent.keyDown(explore, { key: 'ArrowRight' })
+  expect(getByText('-3 %')).toBeDefined()
+  fireEvent.click(getByRole('button', { name: 'Next point' }))
+  expect(getByText('No value')).toBeDefined()
+  fireEvent.keyDown(explore, { key: 'Escape' })
+  expect(explore.getAttribute('aria-expanded')).toBe('false')
+  expect(queryByText('No value')).toBeNull()
+
+  fireEvent.click(getByRole('button', { name: 'Show chart data' }))
+  expect(getByRole('table', { name: 'Monthly margin data' })).toBeDefined()
+  expect(getByRole('cell', { name: '-3 %' })).toBeDefined()
+  expect(getByRole('cell', { name: 'No value' })).toBeDefined()
+  expect((await axe(container)).violations).toEqual([])
+})

@@ -1077,7 +1077,7 @@
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests --max-warnings 0",
-    "pretest": "node scripts/build-cli-manifest.cjs",
+    "pretest": "npm run build",
     "test": "vitest run",
     "test:integration": "node scripts/test-integration.cjs",
     "check:pkg": "publint",

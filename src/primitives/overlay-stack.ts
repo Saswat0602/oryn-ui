@@ -1,89 +1,146 @@
-/**
- * Mad UI OverlayStack & Scroll Lock Manager
- * Maintains a global stack of active modal/floating layers to ensure:
- * 1. Escape key and outside-clicks dismiss strictly the topmost overlay in LIFO order.
- * 2. Background body scroll is locked with scrollbar width compensation to eliminate 15px layout shift.
- */
+"use client"
+
+import * as React from 'react'
+import { getFocusableElements } from '../hooks/use-focus-trap'
 
 interface OverlayEntry {
   id: string
   isModal: boolean
-  onDismiss: () => void
+  onDismiss?: () => void
+  ancestors: readonly string[]
 }
 
 class OverlayManager {
   private stack: OverlayEntry[] = []
-  private originalOverflow: string = ''
-  private originalPaddingRight: string = ''
-  private scrollLocked = false
+  private restoreScroll?: () => void
 
-  public push(id: string, isModal: boolean, onDismiss: () => void): () => void {
-    const entry: OverlayEntry = { id, isModal, onDismiss }
-    this.stack.push(entry)
-
-    if (isModal && !this.scrollLocked) {
-      this.lockScroll()
+  private handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return
+    if (this.dismissTop()) {
+      event.preventDefault()
+      event.stopPropagation()
     }
+  }
 
-    return () => this.remove(id)
+  public push(id: string, isModal: boolean, onDismiss?: () => void, ancestors: readonly string[] = []) {
+    const entry = { id, isModal, onDismiss, ancestors }
+    const firstChild = this.stack.findIndex((layer) => layer.ancestors.includes(id))
+    if (firstChild === -1) this.stack.push(entry)
+    else this.stack.splice(firstChild, 0, entry)
+
+    if (this.stack.length === 1 && typeof window !== 'undefined') {
+      window.addEventListener('keydown', this.handleKeyDown)
+    }
+    if (isModal && !this.restoreScroll && typeof document !== 'undefined') {
+      const { body, documentElement } = document
+      const { overflow, paddingRight } = body.style
+      const overflowPriority = body.style.getPropertyPriority('overflow')
+      const paddingPriority = body.style.getPropertyPriority('padding-right')
+      const scrollbarWidth = Math.max(0, window.innerWidth - documentElement.clientWidth)
+      const existingPadding = parseFloat(window.getComputedStyle(body).paddingRight) || 0
+      body.style.setProperty('overflow', 'hidden')
+      if (scrollbarWidth) body.style.setProperty('padding-right', `${existingPadding + scrollbarWidth}px`)
+      this.restoreScroll = () => {
+        body.style.setProperty('overflow', overflow, overflowPriority)
+        body.style.setProperty('padding-right', paddingRight, paddingPriority)
+      }
+    }
+    return () => this.removeEntry(entry)
+  }
+
+  private removeEntry(entry: OverlayEntry) {
+    const index = this.stack.indexOf(entry)
+    if (index === -1) return
+    this.stack.splice(index, 1)
+    if (!this.stack.length && typeof window !== 'undefined') {
+      window.removeEventListener('keydown', this.handleKeyDown)
+    }
+    if (!this.stack.some((layer) => layer.isModal)) {
+      this.restoreScroll?.()
+      this.restoreScroll = undefined
+    }
   }
 
   public remove(id: string) {
-    const index = this.stack.findIndex((item) => item.id === id)
-    if (index !== -1) {
-      this.stack.splice(index, 1)
-    }
-
-    const hasRemainingModals = this.stack.some((item) => item.isModal)
-    if (!hasRemainingModals && this.scrollLocked) {
-      this.unlockScroll()
-    }
+    const entry = this.stack.find((layer) => layer.id === id)
+    if (entry) this.removeEntry(entry)
   }
 
   public isTop(id: string): boolean {
-    if (this.stack.length === 0) return false
-    return this.stack[this.stack.length - 1].id === id
+    return this.stack[this.stack.length - 1]?.id === id
   }
 
   public dismissTop(): boolean {
-    if (this.stack.length === 0) return false
     const top = this.stack[this.stack.length - 1]
+    if (!top?.onDismiss) return false
     top.onDismiss()
     return true
-  }
-
-  private lockScroll() {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return
-
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
-    this.originalOverflow = document.body.style.overflow
-    this.originalPaddingRight = document.body.style.paddingRight
-
-    document.body.style.overflow = 'hidden'
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`
-    }
-    this.scrollLocked = true
-  }
-
-  private unlockScroll() {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return
-
-    document.body.style.overflow = this.originalOverflow
-    document.body.style.paddingRight = this.originalPaddingRight
-    this.scrollLocked = false
   }
 }
 
 export const overlayStack = new OverlayManager()
 
-if (typeof window !== 'undefined') {
-  window.addEventListener('keydown', (e: KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      const handled = overlayStack.dismissTop()
-      if (handled) {
-        e.stopPropagation()
+interface OverlayScope {
+  ancestors: readonly string[]
+  zIndex: number
+}
+
+export const OverlayScopeContext = React.createContext<OverlayScope | null>(null)
+
+export function useOverlayLayer(
+  id: string,
+  open: boolean,
+  onDismiss: () => void,
+  closeOnEscape: boolean,
+  baseZIndex: number,
+  triggerRef?: React.RefObject<HTMLElement | null>,
+) {
+  const parent = React.useContext(OverlayScopeContext)
+  const scope = React.useMemo(() => ({
+    ancestors: [...(parent?.ancestors ?? []), id],
+    zIndex: Math.max(baseZIndex, parent ? parent.zIndex + 2 : baseZIndex),
+  }), [parent, id, baseZIndex])
+  const [content, setContent] = React.useState<HTMLDivElement | null>(null)
+  const dismissRef = React.useRef({ onDismiss, closeOnEscape })
+
+  React.useEffect(() => {
+    dismissRef.current = { onDismiss, closeOnEscape }
+  }, [onDismiss, closeOnEscape])
+
+  React.useEffect(() => {
+    if (!open) return
+    const previousFocus = document.activeElement
+    const remove = overlayStack.push(id, true, () => {
+      if (dismissRef.current.closeOnEscape) dismissRef.current.onDismiss()
+    }, parent?.ancestors)
+    return () => {
+      const wasTop = overlayStack.isTop(id)
+      remove()
+      const target = triggerRef?.current ?? previousFocus
+      if (wasTop && target instanceof HTMLElement && target.isConnected) target.focus()
+    }
+  }, [id, open, parent?.ancestors, triggerRef])
+
+  React.useEffect(() => {
+    if (!open || !content) return
+    const focusables = () => getFocusableElements(content)
+    if (overlayStack.isTop(id) && !content.contains(document.activeElement)) {
+      (focusables()[0] ?? content).focus()
+    }
+    function trapTab(event: KeyboardEvent) {
+      if (event.key !== 'Tab' || !overlayStack.isTop(id)) return
+      const elements = focusables()
+      const first = elements[0] ?? content
+      const last = elements[elements.length - 1] ?? content
+      if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+        event.preventDefault()
+        const target = event.shiftKey ? last : first
+        target.focus()
       }
     }
-  })
+    content.addEventListener('keydown', trapTab)
+    return () => content.removeEventListener('keydown', trapTab)
+  }, [content, id, open])
+
+  return { scope, setContent }
 }
