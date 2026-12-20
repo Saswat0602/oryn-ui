@@ -22,7 +22,7 @@ function useCollapsibleContext() {
   return ctx
 }
 
-export interface CollapsibleProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CollapsibleProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onToggle"> {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void

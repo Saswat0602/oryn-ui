@@ -206,7 +206,7 @@ const ResizableRoot = forwardRef<HTMLDivElement, ResizableProps>(
         const currentPos = direction === 'horizontal' ? e.clientX : e.clientY
         const deltaPx = currentPos - startPos.current
 
-        let nextSize = size
+        let nextSize: number
         if (isPercentage) {
           const deltaPct = containerDim.current > 0 ? (deltaPx / containerDim.current) * 100 : 0
           nextSize = Math.max(minSize, Math.min(maxSize, startSize.current + deltaPct))
@@ -217,7 +217,7 @@ const ResizableRoot = forwardRef<HTMLDivElement, ResizableProps>(
         setSize(Math.round(nextSize * 10) / 10)
         onResize?.(nextSize)
       },
-      [isDragging, direction, isPercentage, minSize, maxSize, size, onResize]
+      [isDragging, direction, isPercentage, minSize, maxSize, onResize]
     )
 
     const handleTouchMove = useCallback(
@@ -226,7 +226,7 @@ const ResizableRoot = forwardRef<HTMLDivElement, ResizableProps>(
         const currentPos = direction === 'horizontal' ? e.touches[0].clientX : e.touches[0].clientY
         const deltaPx = currentPos - startPos.current
 
-        let nextSize = size
+        let nextSize: number
         if (isPercentage) {
           const deltaPct = containerDim.current > 0 ? (deltaPx / containerDim.current) * 100 : 0
           nextSize = Math.max(minSize, Math.min(maxSize, startSize.current + deltaPct))
@@ -237,7 +237,7 @@ const ResizableRoot = forwardRef<HTMLDivElement, ResizableProps>(
         setSize(Math.round(nextSize * 10) / 10)
         onResize?.(nextSize)
       },
-      [isDragging, direction, isPercentage, minSize, maxSize, size, onResize]
+      [isDragging, direction, isPercentage, minSize, maxSize, onResize]
     )
 
     const handleMouseUp = useCallback(() => {

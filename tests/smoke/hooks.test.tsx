@@ -1,4 +1,4 @@
-import React, { StrictMode, useRef } from 'react'
+import React, { useRef } from 'react'
 import { render, fireEvent, renderHook, act } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 

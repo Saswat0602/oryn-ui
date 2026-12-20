@@ -144,7 +144,7 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
       theme = "default",
       position = "sticky",
       height = "h-14",
-      blur = true,
+      blur: _blur = true,
 
       container = "max-w-7xl mx-auto",
       padding = "px-4 sm:px-6",
@@ -156,8 +156,8 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
       hideOnScroll = false,
       shrinkOnScroll = false,
 
-      showLanguageSwitch = false,
-      showThemeToggle = false,
+      showLanguageSwitch: _showLanguageSwitch = false,
+      showThemeToggle: _showThemeToggle = false,
       showCTA = false,
       ctaText = "Get Started",
       ctaAction = () => {},

@@ -237,7 +237,7 @@ describe('Layout Domain Smoke & Accessibility Suite', () => {
   })
 
   it('renders Popover floating element', async () => {
-    const { container, getByText, queryByText } = render(
+    const { container, getByText } = render(
       <StrictMode>
         <Popover
           trigger={<Button variant="outline">Open Popover</Button>}

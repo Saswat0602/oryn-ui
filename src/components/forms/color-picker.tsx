@@ -110,9 +110,9 @@ export function hsvToRgb(h: number, s: number, v: number, a = 1): RgbColor {
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
   const m = vNorm - c
 
-  let r1 = 0
-  let g1 = 0
-  let b1 = 0
+  let r1: number
+  let g1: number
+  let b1: number
 
   if (h >= 0 && h < 60) {
     r1 = c; g1 = x; b1 = 0

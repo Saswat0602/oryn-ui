@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
+import { createRequire } from 'node:module'
 import { componentManifest } from '../src/component.manifest'
 import { COMPONENT_PROPS, getComponentProps } from '../docs/src/lib/component-props'
 
@@ -34,17 +35,11 @@ describe('Component & Documentation Parity Test Suite', () => {
   })
 
   it('ensures CLI component distributor maps to real source files on disk', () => {
-    const cliScriptPath = path.resolve(__dirname, '../scripts/copy-component.cjs')
-    const cliContent = fs.readFileSync(cliScriptPath, 'utf8')
-
-    // Extract all mapped component paths
-    const matches = [...cliContent.matchAll(/path:\s*['"]([^'"]+)['"]/g)]
-    expect(matches.length).toBe(76)
-
-    for (const match of matches) {
-      const relativePath = match[1]
-      const fullPath = path.resolve(__dirname, '..', relativePath)
-      expect(fs.existsSync(fullPath), `CLI source file does not exist: ${relativePath}`).toBe(true)
+    const require = createRequire(import.meta.url)
+    const generated = require('../dist/cli-manifest.cjs')
+    expect(generated.componentManifest).toEqual(componentManifest)
+    for (const { sourceFile } of componentManifest) {
+      expect(fs.existsSync(path.resolve(__dirname, '..', sourceFile)), sourceFile).toBe(true)
     }
   })
 
@@ -67,7 +62,7 @@ describe('Component & Documentation Parity Test Suite', () => {
   it('executes CLI list and dry-run copy commands successfully', async () => {
     const { execSync } = await import('child_process')
     const listOutput = execSync('node scripts/copy-component.cjs list', { encoding: 'utf8' })
-    expect(listOutput).toContain('ORYN UI Available Components (76 Total)')
+    expect(listOutput).toContain(`ORYN UI Available Components (${componentManifest.length} Total)`)
     expect(listOutput).toContain('button')
     expect(listOutput).toContain('data-table')
     expect(listOutput).toContain('dialog')
@@ -75,7 +70,7 @@ describe('Component & Documentation Parity Test Suite', () => {
     const dryRunOutput = execSync('node scripts/copy-component.cjs dialog --dry-run', { encoding: 'utf8' })
     expect(dryRunOutput).toContain('[DRY RUN MODE')
     expect(dryRunOutput).toContain('Would create')
-    expect(dryRunOutput).toContain('Primitive: primitives/presence.tsx')
+    expect(dryRunOutput).toContain('primitives/presence.tsx')
   })
 
   it('validates displayName, ref forwarding, and className merging on core primitives', async () => {

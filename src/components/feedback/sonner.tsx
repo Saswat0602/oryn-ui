@@ -289,8 +289,8 @@ interface SonnerToastCardProps {
 
 const SonnerToastCard: React.FC<SonnerToastCardProps> = ({
   toast,
-  index,
-  isHovered,
+  index: _index,
+  isHovered: _isHovered,
   richColors = false,
   closeButton = true,
   onDismiss,

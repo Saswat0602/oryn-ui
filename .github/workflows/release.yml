@@ -27,7 +27,10 @@ jobs:
         run: npm install -g npm@latest
 
       - name: Install dependencies
-        run: npm ci || npm install
+        run: npm ci
+
+      - name: Lint root library
+        run: npm run lint
 
       - name: Typecheck root library
         run: npm run typecheck
@@ -38,16 +41,25 @@ jobs:
       - name: Run unit and smoke tests
         run: npm test
 
-      - name: Check package exports and fields (publint)
-        run: npm run check:pkg
+      - name: Pack release artifact
+        id: pack
+        run: |
+          npm pack --json --pack-destination "$RUNNER_TEMP" > "$RUNNER_TEMP/oryn-pack.json"
+          ARTIFACT=$(node -p 'require(process.argv[1])[0].filename' "$RUNNER_TEMP/oryn-pack.json")
+          echo "path=$RUNNER_TEMP/$ARTIFACT" >> "$GITHUB_OUTPUT"
 
       - name: Check component manifest integrity
         run: npm run check:manifest
 
       - name: Run automated package integration test suite
-        run: npm run test:integration
+        env:
+          PACKAGE_ARTIFACT: ${{ steps.pack.outputs.path }}
+        run: npm run test:integration -- "$PACKAGE_ARTIFACT"
 
       - name: Publish to npm
+        env:
+          PACKAGE_ARTIFACT: ${{ steps.pack.outputs.path }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           PKG_NAME=$(node -p "require('./package.json').name")
           CURRENT_VERSION=$(node -p "require('./package.json').version")
@@ -56,14 +68,14 @@ jobs:
             echo "Version $CURRENT_VERSION of $PKG_NAME is already published to npm. Skipping publish."
           else
             echo "Publishing $PKG_NAME@$CURRENT_VERSION to npm..."
-            if [ -n "${{ secrets.NPM_TOKEN }}" ]; then
+            if [ -n "$NPM_TOKEN" ]; then
               echo "Publishing via NPM_TOKEN secret..."
-              export NODE_AUTH_TOKEN="${{ secrets.NPM_TOKEN }}"
-              npm publish --access public --provenance
+              export NODE_AUTH_TOKEN="$NPM_TOKEN"
+              npm publish "$PACKAGE_ARTIFACT" --access public --provenance
             else
               echo "Publishing via npm Trusted Publisher (OIDC / Provenance)..."
               unset NODE_AUTH_TOKEN
               sed -i '/_authToken/d' ~/.npmrc 2>/dev/null || true
-              npm publish --access public --provenance
+              npm publish "$PACKAGE_ARTIFACT" --access public --provenance
             fi
           fi

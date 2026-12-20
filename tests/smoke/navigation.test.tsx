@@ -42,7 +42,7 @@ import { Stepper } from '../../src/components/navigation/stepper'
 
 describe('Navigation Domain Smoke & Accessibility Suite', () => {
   it('renders NavigationMenu and Menubar', async () => {
-    const { container, getByText, getByRole, queryByText } = render(
+    const { container, getByText, getByRole } = render(
       <StrictMode>
         <NavigationMenu>
           <NavigationMenuList>
@@ -238,7 +238,7 @@ describe('Navigation Domain Smoke & Accessibility Suite', () => {
 
   it('renders Pagination controls', async () => {
     const handlePageChange = vi.fn()
-    const { container, getByRole, getByLabelText, getAllByLabelText } = render(
+    const { container, getByLabelText, getAllByLabelText } = render(
       <StrictMode>
         <Pagination
           currentPage={2}

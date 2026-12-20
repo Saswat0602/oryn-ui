@@ -998,7 +998,13 @@
     "./preflight.css": "./dist/preflight.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "src/components",
+    "src/primitives",
+    "src/hooks",
+    "src/lib",
+    "src/icons",
+    "src/theme"
   ],
   "sideEffects": [
     "*.css"
@@ -1043,6 +1049,7 @@
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "autoprefixer": "^10.6.2",
+    "cssnano": "^7.1.9",
     "eslint": "10.13.0",
     "jsdom": "^26.1.0",
     "lucide-react": "^0.577.0",
@@ -1062,21 +1069,22 @@
     "oryn-ui": "scripts/copy-component.cjs"
   },
   "scripts": {
-    "build": "tsup && node scripts/build-css.cjs",
-    "build-package": "tsup && node scripts/build-css.cjs",
+    "build": "tsup && node scripts/build-css.cjs && node scripts/build-cli-manifest.cjs",
+    "build-package": "tsup && node scripts/build-css.cjs && node scripts/build-cli-manifest.cjs",
     "build:all": "npm run build-package && npm --workspace=docs run build",
     "build:css": "node scripts/build-css.cjs",
     "dev": "tsup --watch",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src tests",
+    "lint": "eslint src tests --max-warnings 0",
+    "pretest": "node scripts/build-cli-manifest.cjs",
     "test": "vitest run",
     "test:integration": "node scripts/test-integration.cjs",
     "check:pkg": "publint",
     "check:manifest": "node scripts/verify-manifest.cjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "prepublishOnly": "npm run clean && npm run build && npm run typecheck && npm run test && npm run check:pkg && npm run check:manifest"
+    "prepublishOnly": "npm run clean && npm run build && npm run typecheck && npm run lint && npm run test && npm run check:pkg && npm run check:manifest"
   },
   "dependencies": {
     "clsx": "^2.1.1",

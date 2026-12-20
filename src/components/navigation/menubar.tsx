@@ -44,7 +44,7 @@ export const Menubar = React.forwardRef<HTMLDivElement, MenubarProps>(
         const activeIndex = triggers.findIndex(
           (t) => t.getAttribute("data-menu-id") === activeMenu || t === document.activeElement
         )
-        let nextIndex = 0
+        let nextIndex: number
 
         if (activeIndex !== -1) {
           nextIndex =

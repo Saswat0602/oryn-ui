@@ -65,7 +65,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       },
     })
 
-    const toggle = (e: React.MouseEvent<HTMLButtonElement> | React.KeyboardEvent<HTMLButtonElement>) => {
+    const toggle = (_e: React.MouseEvent<HTMLButtonElement> | React.KeyboardEvent<HTMLButtonElement>) => {
       if (disabled) return
       setChecked(!checked)
     }

@@ -74,7 +74,7 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
     const isChecked = checked === true
     const isIndeterminate = checked === 'indeterminate' || indeterminate
 
-    const toggle = (e: React.MouseEvent<HTMLButtonElement> | React.KeyboardEvent<HTMLButtonElement>) => {
+    const toggle = (_e: React.MouseEvent<HTMLButtonElement> | React.KeyboardEvent<HTMLButtonElement>) => {
       if (disabled) return
       const nextState = isIndeterminate ? true : !isChecked
       setChecked(nextState)

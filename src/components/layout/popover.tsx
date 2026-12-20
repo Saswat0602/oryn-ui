@@ -148,7 +148,7 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
       align = "center",
       side: requestedSide = "bottom",
       sideOffset = 4,
-      showArrow = false,
+      showArrow: _showArrow = false,
       children,
       style,
       ...props

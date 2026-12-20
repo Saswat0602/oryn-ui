@@ -162,7 +162,7 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
 )
 AccordionContent.displayName = 'AccordionContent'
 
-export interface AccordionProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
+export interface AccordionProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange' | 'onToggle'> {
   items?: AccordionItemData[]
   allowMultiple?: boolean
   defaultOpen?: number[]
@@ -206,7 +206,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
       contentClassName,
       iconPosition = 'right',
       customIcon,
-      animated = true,
+      animated: _animated = true,
       type = 'single',
       collapsible = true,
       value: controlledValue,
@@ -214,19 +214,19 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
       onValueChange,
       children,
       // Filter out non-DOM props to prevent React warnings
-      analyticsId,
-      analyticsEvent,
-      analyticsData,
+      analyticsId: _analyticsId,
+      analyticsEvent: _analyticsEvent,
+      analyticsData: _analyticsData,
       ariaLabel,
       dataTestId,
-      onAnalytics,
-      variant,
-      size,
-      searchable,
-      searchPlaceholder,
-      onSearch,
-      onToggle,
-      keyboardNavigation,
+      onAnalytics: _onAnalytics,
+      variant: _variant,
+      size: _size,
+      searchable: _searchable,
+      searchPlaceholder: _searchPlaceholder,
+      onSearch: _onSearch,
+      onToggle: _onToggle,
+      keyboardNavigation: _keyboardNavigation,
       ...props
     },
     ref

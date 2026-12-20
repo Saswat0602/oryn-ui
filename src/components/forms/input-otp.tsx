@@ -15,14 +15,6 @@ interface InputOTPContextValue {
 
 const InputOTPContext = React.createContext<InputOTPContextValue | null>(null)
 
-function useInputOTPContext() {
-  const context = React.useContext(InputOTPContext)
-  if (!context) {
-    throw new Error("InputOTP compound components must be used within an InputOTP")
-  }
-  return context
-}
-
 export interface InputOTPProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
   value?: string
   defaultValue?: string
@@ -155,7 +147,7 @@ export const InputOTP = React.forwardRef<HTMLDivElement, InputOTPProps>(
       maxLength: maxLengthProp,
       disabled = false,
       mask = false,
-      placeholder,
+      placeholder: _placeholder,
       type = "text",
       autoFocus = false,
       id,

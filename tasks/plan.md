@@ -57,20 +57,20 @@ Phase 5: Manifest Registry & Extension Evals
 Detailed tasks with acceptance criteria, verification commands, dependencies, and file lists live in [tasks/todo.md](todo.md).
 
 ### Phase 1: Restore Release & Packaging Gates
-- [ ] Task 1: Align top-level and conditional TypeScript declaration paths (`PKG-01`)
-- [ ] Task 2: Package manifest-driven CLI source payload with nonzero failure exits (`PKG-02`)
-- [ ] Task 3: Add packed CLI and dual TS module-resolution checks with unique scratch dirs (`PKG-01`, `PKG-02`, `ENG-02`)
-- [ ] **Checkpoint 1:** Tarball P0 checks green
-- [ ] Task 4: Fix root ESLint `no-useless-assignment` errors in core, data, and forms (`ENG-01`)
-- [ ] Task 5: Fix root ESLint `no-useless-assignment` errors in layout and navigation (`ENG-01`)
-- [ ] Task 6: Resolve unused prop drift and warnings in core components (`UI-04`, `ENG-01`)
-- [ ] Task 7: Clean root ESLint warnings in forms components (`ENG-01`)
-- [ ] Task 8: Clean root ESLint warnings in layout and feedback components (`ENG-01`)
-- [ ] Task 9: Clean root ESLint warnings in data and sonner components (`ENG-01`)
-- [ ] Task 10: Clean smoke-test ESLint warnings (`ENG-01`)
-- [ ] Task 11: Clean `tests/setup.ts` warning and enforce zero-warning root lint in CI (`ENG-01`)
-- [ ] Task 12: Enforce strict `npm ci` and single-artifact publish validation in CI/release (`ENG-02`)
-- [ ] **Checkpoint 2:** Phase 1 complete (root lint 0/0, CI & release gates hardened)
+- [x] Task 1: Align top-level and conditional TypeScript declaration paths (`PKG-01`)
+- [x] Task 2: Package manifest-driven CLI source payload with nonzero failure exits (`PKG-02`)
+- [x] Task 3: Add packed CLI and dual TS module-resolution checks with unique scratch dirs (`PKG-01`, `PKG-02`, `ENG-02`)
+- [x] **Checkpoint 1:** Tarball P0 checks green
+- [x] Task 4: Fix root ESLint `no-useless-assignment` errors in core, data, and forms (`ENG-01`)
+- [x] Task 5: Fix root ESLint `no-useless-assignment` errors in layout and navigation (`ENG-01`)
+- [x] Task 6: Resolve unused prop drift and warnings in core components (`UI-04`, `ENG-01`)
+- [x] Task 7: Clean root ESLint warnings in forms components (`ENG-01`)
+- [x] Task 8: Clean root ESLint warnings in layout and feedback components (`ENG-01`)
+- [x] Task 9: Clean root ESLint warnings in data and sonner components (`ENG-01`)
+- [x] Task 10: Clean smoke-test ESLint warnings (`ENG-01`)
+- [x] Task 11: Clean `tests/setup.ts` warning and enforce zero-warning root lint in CI (`ENG-01`)
+- [x] Task 12: Enforce strict `npm ci` and single-artifact publish validation in CI/release (`ENG-02`)
+- [x] **Checkpoint 2:** Phase 1 complete (root lint 0/0, CI & release gates hardened)
 
 ### Phase 2: Stabilize Shared Runtime, Overlays, Table & Chart
 - [ ] Task 13: Add failing mixed-entry SSR and notification identity tests (`PKG-03`)
@@ -83,7 +83,7 @@ Detailed tasks with acceptance criteria, verification commands, dependencies, an
 - [ ] **Checkpoint 4:** Phase 2 complete (runtime, overlays, table, chart green)
 
 ### Phase 3: Consumer Matrix, Docs Stability & Baselines
-- [ ] Task 19: Resolve docs React 18/19 type conflict and verify docs build (`ENG-06`)
+- [x] Task 19: Resolve docs React 18/19 type conflict and verify docs build (`ENG-06`)
 - [ ] Task 20: Self-host docs fonts and fix `docs/scripts/build-package.js` (`ENG-03`)
 - [ ] Task 21: Reconcile peer dependencies, lockfile workflow, and `AGENTS.md` install docs (`PKG-05`)
 - [ ] **Checkpoint 5:** Offline docs build & authoritative install workflow green
@@ -124,6 +124,14 @@ Detailed tasks with acceptance criteria, verification commands, dependencies, an
 | Refactoring `chart.tsx` (1,357 lines) introduces visual or SVG regressions | Med | Extract accessible table/summary helper cleanly into a sibling file; verify existing smoke tests and add browser snapshots in Task 24. |
 | Self-hosting fonts alters layout shift / font weights in docs | Low | Match existing `Inter` and `JetBrains Mono` subsets/weights with `next/font/local` and `display: 'swap'`; verify offline build with network disabled. |
 | Turbopack worker-port permission error in sandboxed environments | Low | Keep `next build --webpack` documented as fallback for restricted environments; verify standard Turbopack build in GitHub Actions CI where ports are permitted. |
+
+## Decisions applied in Phase 1
+
+- CLI payload ships the required source directories. Build-generated metadata comes directly from the component manifest, and the installer resolves transitive relative imports.
+- The deprecated Slider and Select options retain their public types and previous behavior. Docs identify them as no-ops.
+- Use shared runtime chunks per format in Phase 2 and verify both formats against the packed consumer fixtures.
+- Keep the existing Lucide peer contract while validating it with clean consumers. CI uses the root workspace lockfile. Complete the lockfile and consumer documentation review in Phase 3.
+- Docs resolves React types to its React 19 definitions. The root package retains React 18 build types, and docs still consumes the built package.
 
 ## Open Questions
 

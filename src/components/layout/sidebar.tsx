@@ -6,8 +6,6 @@ import {
   ChevronRight,
   Search,
   User,
-  Settings,
-  LogOut,
   PanelLeft,
 } from "../../icons"
 import { cn } from "../../lib/utils"
@@ -186,10 +184,10 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
 
       width = "w-64",
       collapsedWidth = "w-16",
-      theme = "default",
-      variant = "sidebar",
-      collapsible = "icon",
-      side = "left",
+      theme: _theme = "default",
+      variant: _variant = "sidebar",
+      collapsible: _collapsible = "icon",
+      side: _side = "left",
 
       defaultCollapsed = false,
       collapsed: controlledCollapsed,

@@ -217,7 +217,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
       defaultActiveTab,
       defaultValue,
       value: controlledValue,
-      animation = 'fade',
+      animation: _animation = 'fade',
       fullWidth = false,
       onChange,
       onValueChange,

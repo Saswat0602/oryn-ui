@@ -241,6 +241,13 @@ export const COMPONENT_PROPS: Record<string, ComponentProp[]> = {
 
   select: [
     {
+      name: 'SelectContent.position',
+      type: "'popper' | 'item-aligned'",
+      required: false,
+      deprecated: true,
+      description: 'Content uses trigger-relative positioning.'
+    },
+    {
       name: 'value',
       type: 'string',
       required: false,
@@ -354,6 +361,20 @@ export const COMPONENT_PROPS: Record<string, ComponentProp[]> = {
   ],
 
   slider: [
+    {
+      name: 'variant',
+      type: "'default' | 'filled' | 'outlined' | 'minimal'",
+      required: false,
+      deprecated: true,
+      description: 'This prop has no effect.'
+    },
+    {
+      name: 'showValue',
+      type: 'boolean',
+      required: false,
+      deprecated: true,
+      description: 'Render a value label alongside the slider.'
+    },
     {
       name: 'value',
       type: 'number | number[] | [number, number]',

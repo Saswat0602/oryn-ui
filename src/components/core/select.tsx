@@ -347,11 +347,12 @@ export const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerPr
 SelectTrigger.displayName = "SelectTrigger"
 
 export interface SelectContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** @deprecated Content uses trigger-relative positioning. */
   position?: "popper" | "item-aligned"
 }
 
 export const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
-  ({ className, children, position = "popper", onKeyDown, ...props }, ref) => {
+  ({ className, children, position: _position, onKeyDown, ...props }, ref) => {
     const {
       open,
       setOpen,

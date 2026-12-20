@@ -32,7 +32,7 @@ export interface TooltipProviderProps {
 }
 
 export const TooltipProvider: React.FC<TooltipProviderProps> = ({
-  delayDuration = 200,
+  delayDuration: _delayDuration = 200,
   children,
 }) => {
   return <>{children}</>

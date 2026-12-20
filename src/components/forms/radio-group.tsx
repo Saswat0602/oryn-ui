@@ -138,7 +138,7 @@ export const RadioGroupItem = forwardRef<HTMLButtonElement, RadioGroupItemProps>
         )
         if (!radios.length) return
         const currentIndex = radios.indexOf(e.currentTarget)
-        let nextIndex = 0
+        let nextIndex: number
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
           nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % radios.length
         } else {

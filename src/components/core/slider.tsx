@@ -10,11 +10,13 @@ export interface SliderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   min?: number
   max?: number
   step?: number
+  /** @deprecated This prop has no effect. */
   variant?: 'default' | 'filled' | 'outlined' | 'minimal'
   size?: 'sm' | 'md' | 'lg'
   orientation?: 'horizontal' | 'vertical'
   range?: boolean
   disabled?: boolean
+  /** @deprecated Render a value label alongside the slider. */
   showValue?: boolean
   showMarks?: boolean
   marks?: Array<{ value: number; label?: string }>
@@ -43,12 +45,12 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
       min = 0,
       max = 100,
       step = 1,
-      variant = 'default',
+      variant: _variant,
       size = 'md',
       orientation = 'horizontal',
       range = false,
       disabled = false,
-      showValue = false,
+      showValue: _showValue,
       showMarks = false,
       marks = [],
       fullWidth = false,

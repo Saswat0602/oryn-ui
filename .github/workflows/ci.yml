@@ -25,7 +25,10 @@ jobs:
           cache: 'npm'
 
       - name: Install root dependencies
-        run: npm ci || npm install
+        run: npm ci
+
+      - name: Lint root library
+        run: npm run lint
 
       - name: Typecheck root library
         run: npm run typecheck
@@ -46,12 +49,6 @@ jobs:
 
       - name: Run automated package integration test suite
         run: npm run test:integration
-
-      - name: Install docs dependencies
-        run: |
-          cd docs
-          npm ci || npm install
-          cd ..
 
       - name: Lint docs
         run: npm --prefix docs run lint

@@ -1,6 +1,5 @@
 import React, { StrictMode } from 'react'
 import { render, fireEvent, act } from '@testing-library/react'
-import { renderToString } from 'react-dom/server'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
@@ -275,7 +274,7 @@ describe('Overlay Domain Smoke & Accessibility Suite', () => {
   it('supports keyboard focus and Escape dismissal on HoverCard', async () => {
     vi.useFakeTimers()
     const handleOpenChange = vi.fn()
-    const { container, getByRole, getByText } = render(
+    const { container, getByRole } = render(
       <StrictMode>
         <HoverCard openDelay={0} closeDelay={0} onOpenChange={handleOpenChange}>
           <HoverCardTrigger asChild>

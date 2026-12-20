@@ -31,7 +31,7 @@ import { PromptInput } from '../../src/components/forms/prompt-input'
 
 describe('Forms Domain Smoke & Accessibility Suite', () => {
   it('renders Accordion and toggles item expansion', async () => {
-    const { container, getByText, getByRole } = render(
+    const { container, getByText } = render(
       <StrictMode>
         <Accordion
           items={[

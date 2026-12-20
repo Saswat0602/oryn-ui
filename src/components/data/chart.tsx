@@ -370,7 +370,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
 
         if (!points.length) return { linePath: '', areaPath: '', color: colors[catIdx % colors.length] }
 
-        let linePath = ''
+        let linePath: string
         if (curveType === 'linear') {
           linePath = `M ${points.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')}`
         } else if (curveType === 'step') {
@@ -1034,7 +1034,7 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(
 
       const largeArc = sliceAngle > Math.PI ? 1 : 0
 
-      let path = ''
+      let path: string
       if (innerRadius === 0) {
         path = `M ${cx} ${cy} L ${x1} ${y1} A ${activeOuterR} ${activeOuterR} 0 ${largeArc} 1 ${x2} ${y2} Z`
       } else {

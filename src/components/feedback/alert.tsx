@@ -47,7 +47,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     closable = false,
     size = "md",
     fullWidth = false,
-    color,
+    color: _color,
     backgroundColor,
     borderColor,
     textColor,

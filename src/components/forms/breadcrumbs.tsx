@@ -44,7 +44,7 @@ export interface BreadcrumbLinkProps extends React.ComponentPropsWithoutRef<"a">
 }
 
 export const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
-  ({ asChild = false, className, ...props }, ref) => {
+  ({ asChild: _asChild = false, className, ...props }, ref) => {
     return (
       <a
         ref={ref}
@@ -163,7 +163,7 @@ export const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(
       variant = "default",
       showHomeIcon = false,
       homeIcon,
-      maxItems,
+      maxItems: _maxItems,
       fullWidth = false,
       children,
       ...props
