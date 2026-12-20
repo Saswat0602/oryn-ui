@@ -1,8 +1,11 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ComponentDocumentation } from '@/components/ComponentDocumentation'
 import { ComponentsCatalogClient } from '@/components/ComponentsCatalogClient'
+import { JsonLd } from '@/components/JsonLd'
 import { getComponentBySlug, getAllComponents } from '@/lib/component-registry'
+import { buildComponentStructuredData, createPageMetadata } from '@/lib/seo'
+import { siteConfig } from '@/lib/site-config'
 
 interface ComponentPageProps {
   params: Promise<{
@@ -13,24 +16,36 @@ interface ComponentPageProps {
 export default async function ComponentPage({ params }: ComponentPageProps) {
   const resolvedParams = await params
   const slug = resolvedParams.slug?.[0]
-  
+
   if (!slug) {
     const allComponents = getAllComponents()
     return <ComponentsCatalogClient components={allComponents} />
   }
 
   const component = getComponentBySlug(slug)
-  
+
   if (!component) {
     notFound()
   }
 
-  return <ComponentDocumentation slug={slug} component={component} />
+  return (
+    <>
+      <JsonLd
+        data={buildComponentStructuredData({
+          slug: component.slug,
+          title: component.title,
+          description: component.description,
+          category: component.category,
+        })}
+      />
+      <ComponentDocumentation slug={component.slug} component={component} />
+    </>
+  )
 }
 
 export async function generateStaticParams() {
   const components = getAllComponents()
-  
+
   return [
     { slug: [] },
     ...components.map((component) => ({
@@ -39,35 +54,47 @@ export async function generateStaticParams() {
   ]
 }
 
-export async function generateMetadata({ 
-  params 
+export async function generateMetadata({
+  params,
 }: ComponentPageProps): Promise<Metadata> {
   const resolvedParams = await params
   const slug = resolvedParams.slug?.[0]
-  
+
   if (!slug) {
-    return {
-      title: 'Components - ORYN UI',
-      description: 'Explore all 75+ production-ready React components in the ORYN UI library.',
-    }
+    return createPageMetadata({
+      title: `Components Catalog (${siteConfig.totalComponents} React UI Components)`,
+      description: `Browse all ${siteConfig.totalComponents} production-ready React components in ${siteConfig.fullName}. Accessible, typed with TypeScript, and styled with Tailwind CSS.`,
+      path: '/docs/components',
+      keywords: ['React components catalog', 'Tailwind CSS components', 'UI primitives'],
+    })
   }
 
   const component = getComponentBySlug(slug)
-  
+
   if (!component) {
     return {
-      title: 'Component Not Found - ORYN UI'
+      title: 'Component Not Found',
+      robots: {
+        index: false,
+        follow: false,
+      },
     }
   }
 
-  return {
-    title: `${component.title} - ORYN UI Component Library`,
-    description: component.description,
-    keywords: [...component.tags],
-    openGraph: {
-      title: `${component.title} - ORYN UI`,
-      description: component.description,
-      type: 'article',
-    },
-  }
+  const baseDescription = component.description.trim().replace(/\.+$/, '')
+
+  return createPageMetadata({
+    title: `${component.title} — React ${component.category} Component`,
+    description: `${baseDescription}. Accessible React ${component.title} component with live previews, TypeScript props API, keyboard accessibility, and copy-paste examples in ${siteConfig.fullName}.`,
+    path: `/docs/components/${component.slug}`,
+    keywords: [
+      ...component.tags,
+      component.title,
+      `${component.title} React component`,
+      `Tailwind ${component.title}`,
+      `${component.slug} component`,
+      component.category,
+    ],
+    type: 'article',
+  })
 }

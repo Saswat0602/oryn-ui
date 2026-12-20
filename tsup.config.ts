@@ -22,7 +22,7 @@ const sharedOptions = {
   outExtension({ format }: { format: string }) {
     return {
       js: format === 'cjs' ? '.cjs' : '.mjs',
-      dts: format === 'cjs' ? '.d.cts' : '.d.mts',
+      dts: format === 'cjs' ? '.d.cts' : '.d.ts',
     }
   },
   // Inject "use client" at the top of every built file so components work

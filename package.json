@@ -4,7 +4,7 @@
   "description": "A modern component library for building beautiful, accessible interfaces.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
-  "types": "./dist/index.d.mts",
+  "types": "./dist/index.d.ts",
   "publishConfig": {
     "access": "public"
   },
@@ -1004,11 +1004,19 @@
     "*.css"
   ],
   "keywords": [
+    "oryn",
+    "oryn-ui",
     "react",
     "ui",
+    "ui-library",
     "components",
+    "component-library",
+    "react-components",
     "tailwind",
+    "tailwindcss",
     "typescript",
+    "nextjs",
+    "accessibility",
     "design-system"
   ],
   "author": "Saswat Ranjan Mohanty",
