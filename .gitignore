@@ -10,7 +10,8 @@ audit/
 audit-*/
 integration-audit/
 integration-audit-*/
-reports/
+reports/*
+!reports/2026-12-20-production-audit/
 *.tgz
 
 
