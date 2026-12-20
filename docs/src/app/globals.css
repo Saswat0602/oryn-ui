@@ -471,3 +471,8 @@ html {
   35% { transform: rotateZ(-4deg); }
   40%, 100% { transform: rotateZ(0); }
 }
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

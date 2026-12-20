@@ -93,11 +93,11 @@ Detailed tasks with acceptance criteria, verification commands, dependencies, an
 - [x] **Checkpoint 6:** Phase 3 complete (consumer matrix, baselines, browser checks green)
 
 ### Phase 4: Shared Motion & Two Original Docs Recipes
-- [ ] Task 25: Add shared motion presets and pilot on `Dialog` and `DropdownMenu`
-- [ ] Task 26: Build Operations Dashboard docs recipe
-- [ ] Task 27: Build Agent Workspace docs recipe
-- [ ] Task 28: Add configurable props preview with reproducible code output (`ENG-05`)
-- [ ] **Checkpoint 7:** Phase 4 complete (motion & recipes verified)
+- [x] Task 25: Add shared motion presets and pilot on `Dialog` and `DropdownMenu`
+- [x] Task 26: Build Operations Dashboard docs recipe
+- [x] Task 27: Build Agent Workspace docs recipe
+- [x] Task 28: Add configurable props preview with reproducible code output (`ENG-05`)
+- [x] **Checkpoint 7:** Phase 4 complete (motion & recipes verified)
 
 ### Phase 5: Manifest-Driven Registry & Extension Evaluations
 - [ ] Task 29: Unify mechanical metadata checks around `src/component.manifest.ts` (`ENG-04`)

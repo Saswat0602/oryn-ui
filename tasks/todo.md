@@ -654,13 +654,13 @@ All 97 Vitest tests and 12 packed integration checks passed. The offline Webpack
 **Description:** Add reusable timing, easing, and reduced-motion tokens/presets to ORYN's existing theme infrastructure (`src/theme/tokens.ts` and stylesheet tokens), inspired by the Transitions.dev benchmark patterns. Pilot them on `Dialog` and `DropdownMenu` while preserving existing presence/focus lifecycles, topmost dismissal, and immediate transitions under `prefers-reduced-motion: reduce`.
 
 **Acceptance criteria:**
-- [ ] Motion tokens (duration/easing variables) live in `src/theme/tokens.ts` and built CSS with zero new runtime dependencies.
-- [ ] `Dialog` and `DropdownMenu` handle rapid open/close toggles and interrupted animations without stuck focus, orphaned portals, or broken scroll locks.
-- [ ] Under `prefers-reduced-motion: reduce`, animations resolve immediately without delaying dismissal or focus return.
+- [x] Motion tokens (duration/easing variables) live in `src/theme/tokens.ts` and built CSS with zero new runtime dependencies.
+- [x] `Dialog` and `DropdownMenu` handle rapid open/close toggles and interrupted animations without stuck focus, orphaned portals, or broken scroll locks.
+- [x] Under `prefers-reduced-motion: reduce`, animations resolve immediately without delaying dismissal or focus return.
 
 **Verification:**
-- [ ] Build & tests: `npm run build && npm test`
-- [ ] Browser check: Verify rapid toggle and reduced-motion behavior in `tests/e2e/critical-flows.spec.ts` or targeted run.
+- [x] Build & tests: `npm run build && npm test`
+- [x] Browser check: Verify rapid toggle and reduced-motion behavior in `tests/e2e/critical-flows.spec.ts` or targeted run.
 
 **Dependencies:** Task 15, Task 16, Task 24
 
@@ -679,13 +679,13 @@ All 97 Vitest tests and 12 packed integration checks passed. The offline Webpack
 **Description:** Create an original Operations Dashboard workflow recipe in the docs app composing `Sidebar`, `DateRangePicker`, `StatCard` (with compact trend/sparkline), `Chart` (with accessible data-table toggle), `DataTable` (with stable row selection and applied filter chips built from `Badge`/`Button`/`MultiSelect`), and `Drawer` details inspector. Demonstrate loading, empty/no-results, error/retry, and populated states with realistic mock data.
 
 **Acceptance criteria:**
-- [ ] Uses only existing ORYN components and semantic design tokens (no 3rd-party UI libraries, no box-in-box dashed frames, no emojis).
-- [ ] Supports loading, empty, error/retry, filter removal (with predictable focus after removal), stable selection across sort/filter, and keyboard-navigable details drawer.
-- [ ] Works cleanly in light/dark modes, 375px mobile reflow (usable chart data), and `prefers-reduced-motion`.
+- [x] Uses only existing ORYN components and semantic design tokens (no 3rd-party UI libraries, no box-in-box dashed frames, no emojis).
+- [x] Supports loading, empty, error/retry, filter removal (with predictable focus after removal), stable selection across sort/filter, and keyboard-navigable details drawer.
+- [x] Works cleanly in light/dark modes, 375px mobile reflow (usable chart data), and `prefers-reduced-motion`.
 
 **Verification:**
-- [ ] Docs lint & build: `npm run build && npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
-- [ ] Manual/browser check: Test keyboard navigation, filter chip removal, drawer open/close, and mobile viewport.
+- [x] Docs lint & build: `npm run build && npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
+- [x] Manual/browser check: Test keyboard navigation, filter chip removal, drawer open/close, and mobile viewport.
 
 **Dependencies:** Task 17, Task 18, Task 20
 
@@ -703,13 +703,13 @@ All 97 Vitest tests and 12 packed integration checks passed. The offline Webpack
 **Description:** Create an original Agent Workspace workflow recipe in the docs app composing `Resizable`, `PromptInput`, `MessageBubble`, `ReasoningDisclosure`, `ToolCallCard`, and `Timeline`. Use deterministic mock data for streaming responses, stop/cancel, retry, tool execution failures, and source disclosures. Keep focus in the composer after send and announce significant status changes via polite live region without announcing every streamed token.
 
 **Acceptance criteria:**
-- [ ] Uses only existing ORYN components and semantic design tokens with deterministic mock data (zero external API calls).
-- [ ] Focus remains in `PromptInput` after sending; live region announces status milestones (started/completed/failed/stopped) rather than individual tokens.
-- [ ] Works cleanly with keyboard, touch, light/dark modes, narrow viewports, and `prefers-reduced-motion`.
+- [x] Uses only existing ORYN components and semantic design tokens with deterministic mock data (zero external API calls).
+- [x] Focus remains in `PromptInput` after sending; live region announces status milestones (started/completed/failed/stopped) rather than individual tokens.
+- [x] Works cleanly with keyboard, touch, light/dark modes, narrow viewports, and `prefers-reduced-motion`.
 
 **Verification:**
-- [ ] Docs lint & build: `npm run build && npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
-- [ ] Manual/browser check: Test send, stop, retry, tool-call expand/collapse, and narrow-screen layout.
+- [x] Docs lint & build: `npm run build && npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
+- [x] Manual/browser check: Test send, stop, retry, tool-call expand/collapse, and narrow-screen layout.
 
 **Dependencies:** Task 20 (can run in parallel with Tasks 15–18)
 
@@ -727,13 +727,13 @@ All 97 Vitest tests and 12 packed integration checks passed. The offline Webpack
 **Description:** Upgrade one recipe showcase (e.g., Operations Dashboard toolbar or filter chips) with editable preview controls, a reset button, and dynamically generated code output derived from the exact same props state. Keep the example URL-addressable and verify its code snippet works under both npm import and source-copy CLI modes. Lazy-load the heavyweight demo only if Task 23 route measurements show it improves payload.
 
 **Acceptance criteria:**
-- [ ] Changing preview controls updates both the live preview and the displayed copyable code snippet from a single source of state.
-- [ ] Reset restores default props and URL/code output cleanly.
-- [ ] Code snippet uses only public ORYN exports (no internal paths) and compiles against the packed tarball.
+- [x] Changing preview controls updates both the live preview and the displayed copyable code snippet from a single source of state.
+- [x] Reset restores default props and URL/code output cleanly.
+- [x] Code snippet uses only public ORYN exports (no internal paths) and compiles against the packed tarball.
 
 **Verification:**
-- [ ] Docs lint & build: `npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
-- [ ] Manual check: Copy generated snippet, confirm clean imports and expected props.
+- [x] Docs lint & build: `npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
+- [x] Manual check: Copy generated snippet, confirm clean imports and expected props.
 
 **Dependencies:** Task 23, Task 26
 
@@ -747,9 +747,11 @@ All 97 Vitest tests and 12 packed integration checks passed. The offline Webpack
 ---
 
 ## Checkpoint 7: After Tasks 25–28 (Phase 4 complete)
-- [ ] Shared motion presets verified on `Dialog` and `DropdownMenu` (including reduced motion).
-- [ ] Operations Dashboard and Agent Workspace recipes work across keyboard, touch, light/dark, and narrow viewports.
-- [ ] Generated code snippets verified against packed `oryn-ui` package.
+
+The docs build generated 96 pages offline using Webpack. All 97 Vitest tests, 13 packed integration checks and 22 browser checks passed. The two forced-colors checks outside Chromium were intentionally skipped. The Operations Dashboard’s generated code compiled in npm and local source-copy modes. The examples index dropped from 466,282 to 240,526 initial gzip JavaScript bytes after deferring the code viewer.
+- [x] Shared motion presets verified on `Dialog` and `DropdownMenu` (including reduced motion).
+- [x] Operations Dashboard and Agent Workspace recipes work across keyboard, touch, light/dark, and narrow viewports.
+- [x] Generated code snippets verified against packed `oryn-ui` package.
 
 ---
 

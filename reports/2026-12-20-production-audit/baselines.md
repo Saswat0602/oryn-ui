@@ -22,3 +22,7 @@ All four fixtures loaded the same compiled CSS, **68,851 minified bytes / 11,928
 Button and Chart load the same route payload. Component docs import a combined examples registry, so per-component lazy loading is a measurable optimization candidate. Keep the new workflow recipes independently loaded and measure the initial examples route again after adding them.
 
 Run a production docs build, then `node scripts/measure-bundles.cjs`. Set `ORYN_CHECK_BUDGETS=1` to enforce the consumer, stylesheet, and package thresholds. The docs numbers are a comparison baseline because route payloads depend on the Next.js bundler.
+
+## Phase 4 follow-up
+
+The examples index now loads the code viewer on demand and links to two independently loaded workflow routes. Its initial gzip JavaScript decreased from 466,282 to 240,526 bytes, a reduction of about 48%. The consumer, CSS and isolated package budgets all still passed.

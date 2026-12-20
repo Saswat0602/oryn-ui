@@ -4,6 +4,9 @@ import * as React from "react"
 import { Check, ChevronRight, Circle } from "../../icons"
 import { cn } from "../../lib/utils"
 import { Portal } from "../../lib/portal"
+import { Presence } from "../../primitives/presence"
+import { overlayStack, OverlayScopeContext } from "../../primitives/overlay-stack"
+import { tokens } from "../../theme/tokens"
 import { Slot } from "../../lib/slot"
 import { useClickOutside } from "../../lib/use-click-outside"
 import { useControllableState } from "../../lib/use-controllable-state"
@@ -157,11 +160,22 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
   ({ className, sideOffset = 4, align = "start", children, style, ...props }, ref) => {
     const { open, setOpen, triggerRef, triggerRect } = useDropdownMenuContext()
     const contentRef = React.useRef<HTMLDivElement | null>(null)
+    const id = React.useId()
+    const parent = React.useContext(OverlayScopeContext)
+    const dismissRef = React.useRef(setOpen)
+    React.useEffect(() => { dismissRef.current = setOpen }, [setOpen])
+    React.useEffect(() => {
+      if (!open) return
+      return overlayStack.push(id, false, () => {
+        dismissRef.current(false)
+        triggerRef.current?.focus()
+      }, parent?.ancestors)
+    }, [id, open, parent?.ancestors, triggerRef])
 
     useClickOutside(
       contentRef,
       (e) => {
-        if (triggerRef.current && triggerRef.current.contains(e.target as Node)) {
+        if (!overlayStack.isTop(id) || triggerRef.current?.contains(e.target as Node)) {
           return
         }
         setOpen(false)
@@ -183,11 +197,8 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
       }, 10)
 
       const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
-          e.preventDefault()
-          setOpen(false)
-          triggerRef.current?.focus()
-        } else if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End") {
+        if (e.defaultPrevented || !overlayStack.isTop(id)) return
+        if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End") {
           if (!contentRef.current) return
           const items = Array.from(
             contentRef.current.querySelectorAll<HTMLElement>(
@@ -222,8 +233,6 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
       }
     }, [open, setOpen, triggerRef])
 
-    if (!open) return null
-
     const rect =
       triggerRect ||
       (typeof window !== "undefined" && triggerRef.current
@@ -253,31 +262,37 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
       ? {
           position: "fixed",
           top: `${rect.bottom + sideOffset}px`,
+          zIndex: parent ? Math.max(70, parent.zIndex + 2) : 70,
           left: `${left}px`,
           transform,
         }
       : {}
 
     return (
-      <Portal>
-        <div
-          ref={(node) => {
-            contentRef.current = node
-            if (typeof ref === "function") ref(node)
-            else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node
-          }}
-          role="menu"
-          aria-orientation="vertical"
-          style={{ ...positioningStyle, ...style }}
-          className={cn(
-            "fixed z-[70] min-w-[8rem] overflow-hidden rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl duration-150 animate-in fade-in-0 zoom-in-95",
-            className
-          )}
-          {...props}
-        >
-          {children}
-        </div>
-      </Portal>
+      <Presence present={open} exitDuration={tokens.motion.menu.exitMs}>
+        <Portal>
+          <div
+            ref={(node) => {
+              contentRef.current = node
+              if (typeof ref === "function") ref(node)
+              else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node
+            }}
+            role="menu"
+            aria-orientation="vertical"
+            aria-hidden={!open || undefined}
+            data-state={open ? "open" : "closed"}
+            style={{ ...positioningStyle, ...style }}
+            className={cn(
+              "fixed z-[70] min-w-[8rem] overflow-hidden rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl",
+              "data-[state=open]:motion-safe:[animation:fadeIn_var(--oryn-motion-menu-enter,140ms)_var(--oryn-motion-ease,ease-out)_both] data-[state=closed]:motion-safe:[animation:fadeOut_var(--oryn-motion-menu-exit,100ms)_var(--oryn-motion-ease,ease-out)_both] data-[state=closed]:pointer-events-none",
+              className
+            )}
+            {...props}
+          >
+            {children}
+          </div>
+        </Portal>
+      </Presence>
     )
   }
 )

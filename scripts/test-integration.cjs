@@ -170,6 +170,25 @@ function runIntegration() {
     }
   });
 
+  runStep('Compile configurable workflow snippets against packed and copied source', () => {
+    const source = fs.readFileSync(path.join(ROOT_DIR, 'docs/src/lib/examples/operations-data.ts'), 'utf8');
+    const generator = path.join(TEST_DIR, 'operations-data.cjs');
+    fs.writeFileSync(generator, require('esbuild').transformSync(source, { loader: 'ts', format: 'cjs' }).code);
+    const { operationsTableCode } = require(generator);
+    const options = { searchable: false, selectable: true };
+    fs.writeFileSync(path.join(scratchAppDir, 'recipe-package.tsx'), operationsTableCode(options));
+    fs.writeFileSync(path.join(scratchAppDir, 'recipe-copy.tsx'), operationsTableCode(options, true));
+    execFileSync(process.execPath, [path.join(scratchAppDir, 'node_modules/oryn-ui/scripts/copy-component.cjs'), 'add', 'data-table'], {
+      cwd: scratchAppDir,
+      stdio: 'pipe',
+    });
+    execFileSync(process.execPath, [
+      require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--target', 'ES2020',
+      '--module', 'ESNext', '--moduleResolution', 'Bundler', '--jsx', 'react-jsx',
+      'recipe-package.tsx', 'recipe-copy.tsx',
+    ], { cwd: scratchAppDir, stdio: 'pipe' });
+  });
+
   // 5. CommonJS require() Resolution
   runStep('Verify Node.js CommonJS require() across root & subpaths', () => {
     const cjsTestScript = `
@@ -419,7 +438,7 @@ function runIntegration() {
 
   console.log('\n========================================');
   if (failedTests === 0) {
-    console.log('🎉 ALL INTEGRATION TESTS PASSED CLEANLY (12/12)!');
+    console.log('🎉 ALL INTEGRATION TESTS PASSED CLEANLY (13/13)!');
     console.log('========================================\n');
     process.exitCode = 0;
   } else {

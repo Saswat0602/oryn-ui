@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { 
   Button, 
   Card, 
@@ -51,7 +52,8 @@ import {
   AlertCircle
 } from 'lucide-react'
 import * as snippets from '@/data/example-snippets'
-import { CodeBlock } from '@/components/CodeBlock'
+
+const CodeBlock = dynamic(() => import('@/components/CodeBlock').then((module) => module.CodeBlock))
 
 
 interface ExamplePattern {
@@ -587,6 +589,22 @@ export function AIAssistantPattern() {
           ))}
         </div>
       </div>
+
+      <section className="grid gap-3 sm:grid-cols-2" aria-label="Interactive workflows">
+        {[
+          { title: 'Operations Dashboard', path: 'operations-dashboard', text: 'Inspect live service metrics and incidents.' },
+          { title: 'Agent Workspace', path: 'agent-workspace', text: 'Explore a conversation and its tool calls.' },
+        ].map((recipe) => (
+          <Link key={recipe.path} href={`/docs/examples/${recipe.path}`} prefetch={false}
+            className="group flex items-center justify-between gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-muted/50">
+            <div>
+              <h2 className="font-semibold">{recipe.title}</h2>
+              <p className="mt-1 text-xs text-muted-foreground">{recipe.text}</p>
+            </div>
+            <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-muted-foreground group-hover:text-foreground" />
+          </Link>
+        ))}
+      </section>
 
       {/* Examples Showcase Stream */}
       <div className="space-y-12">

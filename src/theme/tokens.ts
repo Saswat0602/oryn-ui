@@ -1,5 +1,5 @@
 /**
- * Design system tokens for Mad UI.
+ * Design system tokens for ORYN UI.
  */
 export const tokens = {
   radius: {
@@ -30,6 +30,11 @@ export const tokens = {
     fast: '150ms cubic-bezier(0.4, 0, 0.2, 1)',
     normal: '200ms cubic-bezier(0.4, 0, 0.2, 1)',
     slow: '300ms cubic-bezier(0.4, 0, 0.2, 1)',
+  },
+  motion: {
+    dialog: { enterMs: 180, exitMs: 140 },
+    menu: { enterMs: 140, exitMs: 100 },
+    easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
   },
   typography: {
     fontSans: 'var(--font-sans, ui-sans-serif, system-ui, sans-serif)',

@@ -6,6 +6,7 @@ import { cn } from "../../lib/utils"
 import { Portal } from "../../lib/portal"
 import { Slot } from "../../lib/slot"
 import { Presence } from "../../primitives/presence"
+import { tokens } from "../../theme/tokens"
 import { overlayStack, OverlayScopeContext, useOverlayLayer } from "../../primitives/overlay-stack"
 import { useControllableState } from "../../lib/use-controllable-state"
 
@@ -107,7 +108,7 @@ export interface DialogPortalProps {
 export const DialogPortal: React.FC<DialogPortalProps> = ({ children }) => {
   const { open } = useDialogContext()
   return (
-    <Presence present={open}>
+    <Presence present={open} exitDuration={tokens.motion.dialog.exitMs}>
       <Portal>{children}</Portal>
     </Presence>
   )
@@ -133,7 +134,7 @@ export const DialogOverlay = React.forwardRef<HTMLDivElement, DialogOverlayProps
         data-state={open ? "open" : "closed"}
         className={cn(
           "fixed inset-0 z-50 bg-black/60 backdrop-blur-xs duration-200",
-          "data-[state=open]:motion-safe:animate-in data-[state=open]:fade-in-0 data-[state=closed]:motion-safe:animate-out data-[state=closed]:fade-out-0",
+          "data-[state=open]:motion-safe:[animation:fadeIn_var(--oryn-motion-dialog-enter,180ms)_var(--oryn-motion-ease,ease-out)_both] data-[state=closed]:motion-safe:[animation:fadeOut_var(--oryn-motion-dialog-exit,140ms)_var(--oryn-motion-ease,ease-out)_both] data-[state=closed]:pointer-events-none",
           className
         )}
         {...props}
@@ -198,12 +199,13 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
           tabIndex={-1}
           role="dialog"
           aria-modal="true"
+          aria-hidden={!open || undefined}
           aria-labelledby={props["aria-labelledby"] || titleId}
           aria-describedby={props["aria-describedby"] || descriptionId}
           data-state={open ? "open" : "closed"}
           className={cn(
             "fixed left-[50%] top-[50%] z-50 grid box-border w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-card p-6 text-card-foreground shadow-2xl duration-200 rounded-2xl",
-            "data-[state=open]:motion-safe:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:motion-safe:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+            "data-[state=open]:motion-safe:[animation:fadeIn_var(--oryn-motion-dialog-enter,180ms)_var(--oryn-motion-ease,ease-out)_both] data-[state=closed]:motion-safe:[animation:fadeOut_var(--oryn-motion-dialog-exit,140ms)_var(--oryn-motion-ease,ease-out)_both] data-[state=closed]:pointer-events-none",
             className
           )}
           {...props}
