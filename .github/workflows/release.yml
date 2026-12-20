@@ -44,7 +44,7 @@ jobs:
       - name: Pack release artifact
         id: pack
         run: |
-          npm pack --json --pack-destination "$RUNNER_TEMP" > "$RUNNER_TEMP/oryn-pack.json"
+          node scripts/pack-release.cjs "$RUNNER_TEMP" > "$RUNNER_TEMP/oryn-pack.json"
           ARTIFACT=$(node -p 'require(process.argv[1])[0].filename' "$RUNNER_TEMP/oryn-pack.json")
           echo "path=$RUNNER_TEMP/$ARTIFACT" >> "$GITHUB_OUTPUT"
 

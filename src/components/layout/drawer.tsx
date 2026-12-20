@@ -129,7 +129,7 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
             aria-describedby={props["aria-describedby"]}
             data-state={isOpen ? "open" : "closed"}
             className={cn(
-              "fixed z-[60] bg-background text-foreground border-border shadow-2xl flex flex-col transition ease-in-out duration-300",
+              "fixed box-border z-[60] bg-background text-foreground border-border shadow-2xl flex flex-col transition ease-in-out duration-300",
               positionVariants[position as keyof typeof positionVariants] || positionVariants.right,
               sizeProps.className,
               className

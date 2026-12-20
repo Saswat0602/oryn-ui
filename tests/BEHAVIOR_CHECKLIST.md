@@ -119,3 +119,10 @@ describe('MyComponent Behavior & A11y', () => {
   })
 })
 ```
+
+## Manual assistive-technology pass
+
+- In VoiceOver with Safari or NVDA with Firefox, open a dialog inside a drawer. Confirm each title is announced and Escape restores focus one layer at a time.
+- Submit the form empty, then enter a valid address. Confirm that focus, validation, and the save status are announced in that order.
+- Navigate to a chart. Confirm the name and summary are announced. Open the data explorer, use Arrow keys, and read a negative value and a missing value in the table.
+- At 400% zoom and with increased text spacing, confirm controls remain visible and keyboard focus stays within the active overlay.

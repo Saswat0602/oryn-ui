@@ -122,7 +122,7 @@ Before committing, creating tags, or pushing ANY code to git, you MUST run and p
 # 1. Run strict TypeScript typecheck on root library (MANDATORY: 0 type errors)
 npm run typecheck
 
-# 2. Run all unit and accessibility smoke test suites (MANDATORY: 77/77 tests pass)
+# 2. Run all unit and accessibility smoke test suites (MANDATORY: all current tests pass)
 npm test
 
 # 3. Build the root library (bundles ESM, DTS declarations, and optimized CSS)
@@ -187,7 +187,7 @@ When adding a new component to the library, follow this strict checklist:
 ## 8. Package Dependencies & Consumer Installation Standards
 
 1. **Zero Redundant Package Installs**:
-   - `clsx`, `tailwind-merge`, and `lucide-react` are declared as direct `dependencies` in root `package.json`.
+   - `clsx` and `tailwind-merge` are direct dependencies. `lucide-react` and `tailwindcss` are optional peers. ORYN ships built-in icons and compiled CSS.
    - **RULE**: NEVER instruct consumers to install `npm install oryn-ui lucide-react clsx tailwind-merge`.
    - Consumers only need:
      ```bash
@@ -196,6 +196,8 @@ When adding a new component to the library, follow this strict checklist:
    - Documentation, quickstart guides, and README must only mention installing `oryn-ui`.
 
 ---
+
+Install repository dependencies with `npm ci` at the root. The root lockfile covers the docs workspace.
 
 ## 9. Next.js Dev Server & Bundler Stability
 

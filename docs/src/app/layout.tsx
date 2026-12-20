@@ -1,21 +1,24 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { Header } from "@/components/header"
 import { SiteFooter } from "@/components/SiteFooter"
 import { JsonLd } from "@/components/JsonLd"
+import { docsThemeStartup } from "@/lib/theme-startup"
 import { siteConfig } from "@/lib/site-config"
 import { BASE_KEYWORDS, buildSiteStructuredData } from "@/lib/seo"
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "../fonts/inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "../fonts/jetbrains-mono-latin.woff2",
+  weight: "100 800",
   variable: "--font-mono",
   display: "swap",
 })
@@ -100,6 +103,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: docsThemeStartup }} /></head>
       <body className={`${inter.className} antialiased`}>
         <JsonLd data={buildSiteStructuredData()} />
         <ThemeProvider defaultTheme="dark">

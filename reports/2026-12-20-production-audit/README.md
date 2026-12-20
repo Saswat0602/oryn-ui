@@ -19,5 +19,6 @@ ORYN UI is an npm-distributed React component library with its own interaction p
 - [Engineering findings and verification](engineering-findings.md)
 - [Six-library benchmark and adoption opportunities](ecosystem-benchmark.md)
 - [Prioritized implementation roadmap](roadmap.md)
+- [Phase 3 bundle and consumer baselines](baselines.md)
 
 The audit covers the npm package and the docs app. The recommendations identify where each change belongs. Findings are based on repository inspection, targeted runtime checks, and public vendor sources. Browser accessibility, mobile GPU behavior, and production route payloads remain validation work.

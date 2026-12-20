@@ -135,10 +135,10 @@ function runIntegration() {
       private: true,
       type: 'module',
       dependencies: {
-        react: '^19.0.0',
-        'react-dom': '^19.0.0',
-        '@types/react': '^19.0.0',
-        '@types/react-dom': '^19.0.0',
+        react: '19.3.1',
+        'react-dom': '19.3.1',
+        '@types/react': '19.3.0',
+        '@types/react-dom': '19.3.0',
         'oryn-ui': `file:${tarballPath}`
       }
     }, null, 2));
@@ -219,16 +219,16 @@ function runIntegration() {
       private: true,
       scripts: { build: 'next build' },
       dependencies: {
-        next: '^15.2.0',
-        react: '^19.0.0',
-        'react-dom': '^19.0.0',
+        next: '15.5.31',
+        react: '19.3.1',
+        'react-dom': '19.3.1',
         'oryn-ui': `file:${tarballPath}`
       },
       devDependencies: {
-        '@types/node': '^22.0.0',
-        '@types/react': '^19.0.0',
-        '@types/react-dom': '^19.0.0',
-        typescript: '^5.7.0'
+        '@types/node': '22.20.8',
+        '@types/react': '19.3.0',
+        '@types/react-dom': '19.3.0',
+        typescript: '5.9.3'
       }
     }, null, 2));
 
@@ -287,16 +287,16 @@ function runIntegration() {
       type: 'module',
       scripts: { build: 'tsc && vite build' },
       dependencies: {
-        react: '^19.0.0',
-        'react-dom': '^19.0.0',
+        react: '19.3.1',
+        'react-dom': '19.3.1',
         'oryn-ui': `file:${tarballPath}`
       },
       devDependencies: {
-        '@types/react': '^19.0.0',
-        '@types/react-dom': '^19.0.0',
-        '@vitejs/plugin-react': '^4.3.4',
-        typescript: '^5.7.0',
-        vite: '^6.2.0'
+        '@types/react': '19.3.0',
+        '@types/react-dom': '19.3.0',
+        '@vitejs/plugin-react': '4.7.0',
+        typescript: '5.9.3',
+        vite: '6.4.6'
       }
     }, null, 2));
 
@@ -347,9 +347,79 @@ function runIntegration() {
     execSync('npm run build', { cwd: viteAppDir, stdio: 'pipe' });
   });
 
+  for (const fixture of [
+    { name: 'React 18 and Tailwind 3', react: '18.3.1', types: '18.3.31', domTypes: '18.3.7', tailwind: '3.4.19' },
+    { name: 'React 19 and Tailwind 4', react: '19.3.1', types: '19.3.0', domTypes: '19.3.0', tailwind: '4.3.3' },
+  ]) {
+    runStep(`Verify ${fixture.name} consumer and generated CSS`, () => {
+      const cwd = path.join(TEST_DIR, `tailwind-${fixture.tailwind}`);
+      fs.mkdirSync(cwd);
+      const v4 = fixture.tailwind.startsWith('4.');
+      fs.writeFileSync(path.join(cwd, 'package.json'), JSON.stringify({
+        private: true,
+        type: 'module',
+        dependencies: {
+          react: fixture.react,
+          'react-dom': fixture.react,
+          '@types/react': fixture.types,
+          '@types/react-dom': fixture.domTypes,
+          oryn: `file:${tarballPath}`,
+          tailwindcss: fixture.tailwind,
+          ...(v4 && { '@tailwindcss/postcss': fixture.tailwind, postcss: '8.5.32' }),
+        },
+      }));
+      execFileSync('npm', ['install', '--no-audit', '--no-fund'], { cwd, stdio: 'pipe' });
+      fs.writeFileSync(path.join(cwd, 'consumer.ts'), "import { Button, Dialog } from 'oryn'; export { Button, Dialog };");
+      execFileSync(process.execPath, [
+        require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--target', 'ES2020',
+        '--module', 'NodeNext', 'consumer.ts',
+      ], { cwd, stdio: 'pipe' });
+      execFileSync(process.execPath, ['--input-type=module', '-e', `
+        import assert from 'node:assert/strict';
+        import React from 'react';
+        import { renderToString } from 'react-dom/server';
+        import { Button } from 'oryn/button';
+        assert.equal(React.version, '${fixture.react}');
+        assert.match(renderToString(React.createElement(Button, null, 'Packed button')), /Packed button/);
+      `], { cwd, stdio: 'pipe' });
+
+      fs.writeFileSync(path.join(cwd, 'input.css'), v4 ? `
+        @import "tailwindcss/theme.css" layer(theme);
+        @import "tailwindcss/utilities.css" layer(utilities);
+        @source "./node_modules/oryn/dist";
+        @theme inline { --color-primary: hsl(var(--primary)); }
+      ` : '@tailwind utilities;');
+      if (v4) {
+        fs.writeFileSync(path.join(cwd, 'compile.cjs'), `
+          const fs = require('node:fs');
+          const postcss = require('postcss');
+          const tailwind = require('@tailwindcss/postcss');
+          postcss([tailwind({ base: process.cwd(), optimize: true })])
+            .process(fs.readFileSync('input.css', 'utf8'), { from: 'input.css' })
+            .then(({ css }) => fs.writeFileSync('output.css', css))
+            .catch((error) => { console.error(error); process.exitCode = 1 });
+        `);
+        execFileSync(process.execPath, ['compile.cjs'], { cwd, stdio: 'pipe' });
+      } else {
+        fs.writeFileSync(path.join(cwd, 'tailwind.config.cjs'), `
+          module.exports = {
+            content: ['./node_modules/oryn/dist/**/*.mjs'],
+            corePlugins: { preflight: false },
+            theme: { extend: { colors: { primary: 'hsl(var(--primary))' } } },
+          };
+        `);
+        execFileSync(process.execPath, ['node_modules/tailwindcss/lib/cli.js', '-i', 'input.css', '-o', 'output.css', '--minify'], { cwd, stdio: 'pipe' });
+      }
+      const css = fs.readFileSync(path.join(cwd, 'output.css'), 'utf8');
+      assert.match(css, /\.inline-flex\s*\{/);
+      assert.ok(/\.bg-primary(?=[,\s{])/.test(css), "Primary color utility is missing");
+      assert.ok(!/(?:\*|::after|::before)\s*\{[^}]*box-sizing:\s*border-box|h1,h2,h3,h4,h5,h6\s*\{[^}]*font-size:\s*inherit/.test(css), "Unexpected global Preflight selectors");
+    });
+  }
+
   console.log('\n========================================');
   if (failedTests === 0) {
-    console.log('🎉 ALL INTEGRATION TESTS PASSED CLEANLY (10/10)!');
+    console.log('🎉 ALL INTEGRATION TESTS PASSED CLEANLY (12/12)!');
     console.log('========================================\n');
     process.exitCode = 0;
   } else {

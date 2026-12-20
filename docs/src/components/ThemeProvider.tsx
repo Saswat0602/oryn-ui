@@ -68,8 +68,10 @@ export function ThemeProvider({
   styleStorageKey = 'oryn-ui-style',
   ...props
 }: ThemeProviderProps) {
-  const [theme, handleSetTheme] = useStoredValue<Theme>(storageKey, defaultTheme)
-  const [style, handleSetStyle] = useStoredValue<ThemeStyle>(styleStorageKey, defaultStyle)
+  const [storedTheme, handleSetTheme] = useStoredValue<Theme>(storageKey, defaultTheme)
+  const theme = storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system' ? storedTheme : defaultTheme
+  const [storedStyle, handleSetStyle] = useStoredValue<ThemeStyle>(styleStorageKey, defaultStyle)
+  const style = storedStyle === 'normal' || storedStyle === 'monochrome' ? storedStyle : defaultStyle
 
   useEffect(() => {
     const root = window.document.documentElement

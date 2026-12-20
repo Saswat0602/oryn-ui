@@ -10,7 +10,7 @@
 > **Crafting clarity into every interface.**  
 > A modern component library for building beautiful, accessible interfaces. Built with **TypeScript** and **Tailwind CSS**.
 
-Features **75+ standalone components, AI primitives, and modules** with **zero external UI runtime dependencies**, Architecture-by-Layer, full keyboard accessibility, interactive theme builder, and smart CLI distribution.
+Features **76 standalone components, AI primitives, and modules** with **zero external UI runtime dependencies**, Architecture-by-Layer, full keyboard accessibility, interactive theme builder, and smart CLI distribution.
 
 - 🌐 **Documentation & Live Showcase:** [oryn-ui.vercel.app](https://oryn-ui.vercel.app)
 - 🎨 **Interactive Theme Builder:** [oryn-ui.vercel.app/theme-builder](https://oryn-ui.vercel.app/theme-builder)
@@ -23,7 +23,7 @@ Features **75+ standalone components, AI primitives, and modules** with **zero e
 ## ✨ Features
 
 - 🛡️ **Zero External UI Runtime Dependencies** — 100% native React primitives (`Slot`, `Portal`, `Presence`, `FocusTrap`) and zero-dependency inline SVG icons.
-- 🚀 **75+ Enterprise Components & AI UI** — From core inputs, composable forms, and data tables to agentic AI primitives (`PromptInput`, `MessageBubble`, `ReasoningDisclosure`, `ToolCallCard`).
+- 🚀 **76 Enterprise Components & AI UI** — From core inputs, composable forms, and data tables to agentic AI primitives (`PromptInput`, `MessageBubble`, `ReasoningDisclosure`, `ToolCallCard`).
 - ⚡ **Architecture-by-Layer** — Import via full package, categorized modules (`/forms`, `/layout`), headless primitives (`/primitives`), hooks (`/hooks`), or individual tree-shaken components (`/button`, `/dialog`).
 - 🛠️ **Smart CLI Component Distribution** — Prefer local component ownership? Run `npx oryn-ui add <component>` to scaffold components with all dependencies auto-resolved.
 - 🎨 **Tailwind CSS Native & Theme Builder** — Seamlessly integrates with Tailwind CSS tokens and provides a real-time live preview theme builder with 1-click CSS variable export.
@@ -40,6 +40,8 @@ Features **75+ standalone components, AI primitives, and modules** with **zero e
 ```bash
 npm install oryn-ui
 ```
+
+The compiled stylesheet works with React 18 or 19 and requires no Tailwind or icon package. Tailwind 3 and 4 are supported for applications that compile their own utilities. Tailwind CSS and Lucide are optional peers. ORYN's built-in icons ship with the library.
 
 *(No external UI dependencies. Supports React 18 and React 19).*
 
@@ -193,16 +195,14 @@ For a complete status breakdown and implementation checklist, see [COMPONENTS_ST
 git clone https://github.com/Saswat0602/oryn-ui.git
 cd oryn-ui
 
-# Install dependencies
-npm install
+# Install dependencies for the library and docs workspace
+npm ci
 
 # Build the library into /dist
 npm run build
 
 # Start documentation dev server
-cd docs
-npm install
-npm run dev
+npm --workspace docs run dev
 ```
 
 For AI agents and human contributors, see [AGENTS.md](./AGENTS.md) for architecture guidelines, conventions, and review workflows.

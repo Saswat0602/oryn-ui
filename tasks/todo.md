@@ -513,14 +513,14 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 **Description:** Replace `next/font/google` downloads in `docs/src/app/layout.tsx` with self-hosted licensed font files (`Inter` and `JetBrains Mono` `.woff2` via `next/font/local`) so `docs` builds cleanly with network disabled. Fix `docs/scripts/build-package.js` referencing the nonexistent `scripts/build-css.js` (actual file: `scripts/build-css.cjs`) and check all key outputs/inputs (including `src/`, `scripts/build-css.cjs`, and `dist/index.mjs`, `dist/index.cjs`, `dist/index.d.ts`, `dist/styles.css`, `dist/theme.css`).
 
 **Acceptance criteria:**
-- [ ] `docs/src/app/layout.tsx` has zero runtime/build-time imports from `next/font/google`.
-- [ ] Font license notices are committed alongside the self-hosted `.woff2` files.
-- [ ] `docs/scripts/build-package.js` references `scripts/build-css.cjs` and detects stale or missing outputs across all build formats.
-- [ ] Docs production build completes with preinstalled dependencies and no external network access.
+- [x] `docs/src/app/layout.tsx` has zero runtime/build-time imports from `next/font/google`.
+- [x] Font license notices are committed alongside the self-hosted `.woff2` files.
+- [x] `docs/scripts/build-package.js` references `scripts/build-css.cjs` and detects stale or missing outputs across all build formats.
+- [x] Docs production build completes with preinstalled dependencies and no external network access.
 
 **Verification:**
-- [ ] Prebuild & build: `node docs/scripts/build-package.js && npm --prefix docs run build -- --webpack` (verify with network disabled if available, or confirm zero external font requests in build log).
-- [ ] Docs lint: `npm --prefix docs run lint`
+- [x] Prebuild & build: `node docs/scripts/build-package.js && npm --prefix docs run build -- --webpack` (verify with network disabled if available, or confirm zero external font requests in build log).
+- [x] Docs lint: `npm --prefix docs run lint`
 
 **Dependencies:** Task 19
 
@@ -538,13 +538,13 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 **Description:** Align `AGENTS.md`, `README.md`, and `package.json` regarding `lucide-react` and `tailwindcss` (direct dependencies vs optional `peerDependencies`, per Open Question #4). Resolve the dual `package-lock.json` + `docs/package-lock.json` setup despite npm workspaces, choosing one authoritative clean-checkout install workflow and updating CI to match.
 
 **Acceptance criteria:**
-- [ ] `package.json`, `AGENTS.md`, `README.md`, and docs installation page agree 100% on required vs optional peer dependencies and the install command.
-- [ ] One authoritative lockfile/install workflow is verified from a fresh checkout (either root workspace lockfile only or documented separate installs).
-- [ ] Clean consumer install with compiled CSS (`oryn-ui/styles.css`) works without installing undeclared runtime dependencies.
+- [x] `package.json`, `AGENTS.md`, `README.md`, and docs installation page agree 100% on required vs optional peer dependencies and the install command.
+- [x] One authoritative lockfile/install workflow is verified from a fresh checkout (either root workspace lockfile only or documented separate installs).
+- [x] Clean consumer install with compiled CSS (`oryn-ui/styles.css`) works without installing undeclared runtime dependencies.
 
 **Verification:**
-- [ ] Clean install check in temp clone or `npm ci --dry-run`
-- [ ] Docs lint & build: `npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
+- [x] Clean install check in temp clone or `npm ci --dry-run`
+- [x] Docs lint & build: `npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
 
 **Dependencies:** Task 19 (confirm Open Question #4 in `tasks/plan.md`)
 
@@ -560,8 +560,8 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 ---
 
 ## Checkpoint 5: After Tasks 19–21 (Docs & install workflow green)
-- [ ] Docs builds cleanly with self-hosted fonts and zero React type errors.
-- [ ] Authoritative install workflow matches `AGENTS.md`, `README.md`, `package.json`, and CI.
+- [x] Docs builds cleanly with self-hosted fonts and zero React type errors.
+- [x] Authoritative install workflow matches `AGENTS.md`, `README.md`, `package.json`, and CI.
 
 ---
 
@@ -570,12 +570,12 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 **Description:** Expand `scripts/test-integration.cjs` with pinned versions (no floating live semver drift) covering the real advertised matrix: React 18 consumer, React 19 consumer, compiled CSS (`oryn-ui/styles.css`), Tailwind v3 authoring fixture, and Tailwind v4 authoring fixture (`@source`). Keep runs isolated via unique temp dirs.
 
 **Acceptance criteria:**
-- [ ] Integration suite verifies pinned React 18 and React 19 installs against the packed tarball.
-- [ ] Fixtures exercise actual Tailwind v3 and Tailwind v4 CSS authoring (utility generation + zero preflight bleed) in addition to prebuilt `oryn-ui/styles.css`.
-- [ ] Supported matrix is accurately summarized in `README.md` or `docs/src/app/docs/installation/page.tsx`.
+- [x] Integration suite verifies pinned React 18 and React 19 installs against the packed tarball.
+- [x] Fixtures exercise actual Tailwind v3 and Tailwind v4 CSS authoring (utility generation + zero preflight bleed) in addition to prebuilt `oryn-ui/styles.css`.
+- [x] Supported matrix is accurately summarized in `README.md` or `docs/src/app/docs/installation/page.tsx`.
 
 **Verification:**
-- [ ] Integration suite: `npm run test:integration`
+- [x] Integration suite: `npm run test:integration`
 
 **Dependencies:** Task 3, Task 14, Task 21
 
@@ -592,14 +592,14 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 **Description:** Create a lightweight measurement script (e.g., `scripts/measure-bundles.cjs`) that bundles realistic minimal consumer apps (button-only, single overlay, mixed imports, chart) using esbuild/Vite to record minified + gzip JS/CSS bytes, tarball compressed/unpacked size, and docs route payload sizes. Also add an isolated release-output check (`npm run clean && npm run build` inside a staging dir or pre-pack script) so removed entries can never linger in published tarballs while keeping `tsup.config.ts` `clean: false` for dev.
 
 **Acceptance criteria:**
-- [ ] Script outputs raw + gzip JS/CSS for button-only, single overlay, mixed imports, and chart consumer builds plus tarball size.
-- [ ] Baseline numbers are recorded in a committed markdown/JSON report (`reports/` or `tasks/`), with clear thresholds documented.
-- [ ] Docs route JS payload baseline identifies whether any large example registry warrants lazy-loading (`ENG-05`).
-- [ ] Release check verifies no stale files from deleted entries linger in the packed tarball.
+- [x] Script outputs raw + gzip JS/CSS for button-only, single overlay, mixed imports, and chart consumer builds plus tarball size.
+- [x] Baseline numbers are recorded in a committed markdown/JSON report (`reports/` or `tasks/`), with clear thresholds documented.
+- [x] Docs route JS payload baseline identifies whether any large example registry warrants lazy-loading (`ENG-05`).
+- [x] Release check verifies no stale files from deleted entries linger in the packed tarball.
 
 **Verification:**
-- [ ] Run measurement script: `node scripts/measure-bundles.cjs`
-- [ ] Check pack: `npm run check:pkg`
+- [x] Run measurement script: `node scripts/measure-bundles.cjs`
+- [x] Check pack: `npm run check:pkg`
 
 **Dependencies:** Task 14, Task 20, Task 22
 
@@ -617,14 +617,14 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 **Description:** Add a focused Playwright test setup (kept separate from the 88-test simulated-DOM `npm test` baseline) targeting Chromium, WebKit, and Firefox for behaviors that depend on real layout, input, focus, and hydration: nested overlays + focus return, form validation/keyboard use, chart keyboard/touch exploration, theme startup (no flash, `color-scheme`), zoom/narrow viewport reflow, `forced-colors`, and `prefers-reduced-motion`. Include a short manual screen-reader checklist for critical controls.
 
 **Acceptance criteria:**
-- [ ] Existing 88+ Vitest tests remain untouched and green.
-- [ ] Browser tests cover overlays, forms, charts, and theme startup across Chromium/WebKit/Firefox (per Open Question #7 CI cadence).
-- [ ] Tests verify keyboard-only operation, `prefers-reduced-motion`, and no horizontal overflow at 375px width.
-- [ ] Manual screen-reader checklist is documented alongside `tests/BEHAVIOR_CHECKLIST.md`.
+- [x] Existing 88+ Vitest tests remain untouched and green.
+- [x] Browser tests cover overlays, forms, charts, and theme startup across Chromium/WebKit/Firefox (per Open Question #7 CI cadence).
+- [x] Tests verify keyboard-only operation, `prefers-reduced-motion`, and no horizontal overflow at 375px width.
+- [x] Manual screen-reader checklist is documented alongside `tests/BEHAVIOR_CHECKLIST.md`.
 
 **Verification:**
-- [ ] Focused browser run: `npx playwright test` (at minimum Chromium locally; full 3-browser matrix in CI).
-- [ ] Baseline suite: `npm test`
+- [x] Focused browser run: `npx playwright test` (at minimum Chromium locally; full 3-browser matrix in CI).
+- [x] Baseline suite: `npm test`
 
 **Dependencies:** Task 16, Task 18, Task 20 (confirm Open Question #7 in `tasks/plan.md`)
 
@@ -639,9 +639,11 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 ---
 
 ## Checkpoint 6: After Tasks 22–24 (Phase 3 complete)
-- [ ] React 18/19, Tailwind 3/4, and compiled-CSS integration checks pass.
-- [ ] Bundle/route baselines and isolated release output check are recorded.
-- [ ] Browser matrix passes critical flows and reduced-motion/overflow checks.
+
+All 97 Vitest tests and 12 packed integration checks passed. The offline Webpack build generated 94 pages. Playwright passed 13 checks across Chromium, Firefox and WebKit. Forced-colors emulation ran in Chromium and was skipped in the other two engines. The exact isolated artifact and route measurements are documented in [bundle baselines](../reports/2026-12-20-production-audit/baselines.md).
+- [x] React 18/19, Tailwind 3/4, and compiled-CSS integration checks pass.
+- [x] Bundle/route baselines and isolated release output check are recorded.
+- [x] Browser matrix passes critical flows and reduced-motion/overflow checks.
 
 ---
 

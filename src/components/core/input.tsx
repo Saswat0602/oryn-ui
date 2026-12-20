@@ -41,6 +41,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             type={type}
             className={cn(
               inputVariants({ state }),
+              "box-border",
               leftIcon && "pl-10",
               rightIcon && "pr-10",
               !fullWidth && "w-auto",
@@ -64,6 +65,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         type={type}
         className={cn(
           inputVariants({ state }),
+          "box-border",
           !fullWidth && "w-auto",
           className
         )}

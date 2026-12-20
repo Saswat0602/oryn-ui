@@ -11,5 +11,17 @@ export const metadata: Metadata = createPageMetadata({
 })
 
 export default function InstallationPage() {
-  return <InstallationClient />
+  return (
+    <>
+      <InstallationClient />
+      <section className="mx-auto max-w-5xl px-6 pb-12">
+        <h2 className="text-xl font-semibold">Supported consumer setups</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          React 18 and 19 apps can import the compiled stylesheet directly. Tailwind CSS 3 and 4
+          are optional for utility authoring, and Lucide is optional for consumer-supplied icons.
+          ORYN includes the icons used by its components.
+        </p>
+      </section>
+    </>
+  )
 }

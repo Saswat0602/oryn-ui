@@ -84,13 +84,13 @@ Detailed tasks with acceptance criteria, verification commands, dependencies, an
 
 ### Phase 3: Consumer Matrix, Docs Stability & Baselines
 - [x] Task 19: Resolve docs React 18/19 type conflict and verify docs build (`ENG-06`)
-- [ ] Task 20: Self-host docs fonts and fix `docs/scripts/build-package.js` (`ENG-03`)
-- [ ] Task 21: Reconcile peer dependencies, lockfile workflow, and `AGENTS.md` install docs (`PKG-05`)
-- [ ] **Checkpoint 5:** Offline docs build & authoritative install workflow green
-- [ ] Task 22: Expand packed integration matrix (React 18/19, Tailwind 3/4, compiled CSS) (`ENG-02`)
-- [ ] Task 23: Measure consumer bundle/route budgets and test isolated release output (`PKG-04`, `ENG-05`)
-- [ ] Task 24: Add focused browser matrix for overlays, forms, charts, and theme startup (`UI-05`)
-- [ ] **Checkpoint 6:** Phase 3 complete (consumer matrix, baselines, browser checks green)
+- [x] Task 20: Self-host docs fonts and fix `docs/scripts/build-package.js` (`ENG-03`)
+- [x] Task 21: Reconcile peer dependencies, lockfile workflow, and `AGENTS.md` install docs (`PKG-05`)
+- [x] **Checkpoint 5:** Offline docs build & authoritative install workflow green
+- [x] Task 22: Expand packed integration matrix (React 18/19, Tailwind 3/4, compiled CSS) (`ENG-02`)
+- [x] Task 23: Measure consumer bundle/route budgets and test isolated release output (`PKG-04`, `ENG-05`)
+- [x] Task 24: Add focused browser matrix for overlays, forms, charts, and theme startup (`UI-05`)
+- [x] **Checkpoint 6:** Phase 3 complete (consumer matrix, baselines, browser checks green)
 
 ### Phase 4: Shared Motion & Two Original Docs Recipes
 - [ ] Task 25: Add shared motion presets and pilot on `Dialog` and `DropdownMenu`
