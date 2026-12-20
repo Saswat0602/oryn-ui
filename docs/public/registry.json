@@ -1,0 +1,3061 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "name": "oryn-ui",
+    "version": "3.2.6"
+  },
+  "items": [
+    {
+      "id": "button",
+      "title": "Button",
+      "description": "Interactive button with multiple semantic variants, sizes, and states.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./button",
+      "importPath": "oryn-ui/button",
+      "exports": [
+        "Button",
+        "ButtonProps",
+        "buttonVariants"
+      ],
+      "sourceFile": "src/components/core/button.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/slot.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/button",
+      "examplesUrl": "/docs/components/button#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add button"
+      }
+    },
+    {
+      "id": "card",
+      "title": "Card",
+      "description": "Structured container for grouping related content and actions.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./card",
+      "importPath": "oryn-ui/card",
+      "exports": [
+        "Card",
+        "CardHeader",
+        "CardTitle",
+        "CardDescription",
+        "CardContent",
+        "CardFooter",
+        "CardProps"
+      ],
+      "sourceFile": "src/components/core/card.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/card",
+      "examplesUrl": "/docs/components/card#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add card"
+      }
+    },
+    {
+      "id": "input",
+      "title": "Input",
+      "description": "Single-line text input field supporting validation and icon adornments.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./input",
+      "importPath": "oryn-ui/input",
+      "exports": [
+        "Input",
+        "InputProps"
+      ],
+      "sourceFile": "src/components/core/input.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/input",
+      "examplesUrl": "/docs/components/input#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add input"
+      }
+    },
+    {
+      "id": "label",
+      "title": "Label",
+      "description": "Accessible label component associated with form controls.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./label",
+      "importPath": "oryn-ui/label",
+      "exports": [
+        "Label",
+        "LabelProps"
+      ],
+      "sourceFile": "src/components/core/label.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/label",
+      "examplesUrl": "/docs/components/label#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add label"
+      }
+    },
+    {
+      "id": "checkbox",
+      "title": "Checkbox",
+      "description": "Two-state or indeterminate control allowing users to toggle options.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./checkbox",
+      "importPath": "oryn-ui/checkbox",
+      "exports": [
+        "Checkbox",
+        "CheckboxProps"
+      ],
+      "sourceFile": "src/components/core/checkbox.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/checkbox",
+      "examplesUrl": "/docs/components/checkbox#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add checkbox"
+      }
+    },
+    {
+      "id": "radio",
+      "title": "Radio",
+      "description": "Individual radio button item for single-selection groups.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./radio",
+      "importPath": "oryn-ui/radio",
+      "exports": [
+        "Radio",
+        "RadioProps"
+      ],
+      "sourceFile": "src/components/core/radio.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/radio",
+      "examplesUrl": "/docs/components/radio#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add radio"
+      }
+    },
+    {
+      "id": "select",
+      "title": "Select",
+      "description": "Dropdown select component for choosing from a list of options.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./select",
+      "importPath": "oryn-ui/select",
+      "exports": [
+        "Select",
+        "SelectTrigger",
+        "SelectContent",
+        "SelectItem",
+        "SelectValue",
+        "SelectProps"
+      ],
+      "sourceFile": "src/components/core/select.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-click-outside.ts",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/portal.tsx",
+        "src/lib/use-click-outside.ts",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/select",
+      "examplesUrl": "/docs/components/select#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add select"
+      }
+    },
+    {
+      "id": "switch",
+      "title": "Switch",
+      "description": "Toggle switch control for binary settings.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./switch",
+      "importPath": "oryn-ui/switch",
+      "exports": [
+        "Switch",
+        "SwitchProps"
+      ],
+      "sourceFile": "src/components/core/switch.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/switch",
+      "examplesUrl": "/docs/components/switch#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add switch"
+      }
+    },
+    {
+      "id": "progress",
+      "title": "Progress",
+      "description": "Visual indicator of task completion or ongoing progress.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./progress",
+      "importPath": "oryn-ui/progress",
+      "exports": [
+        "Progress",
+        "ProgressProps"
+      ],
+      "sourceFile": "src/components/core/progress.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/progress",
+      "examplesUrl": "/docs/components/progress#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add progress"
+      }
+    },
+    {
+      "id": "slider",
+      "title": "Slider",
+      "description": "Draggable range slider for numeric value selection.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./slider",
+      "importPath": "oryn-ui/slider",
+      "exports": [
+        "Slider",
+        "SliderProps"
+      ],
+      "sourceFile": "src/components/core/slider.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/slider",
+      "examplesUrl": "/docs/components/slider#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add slider"
+      }
+    },
+    {
+      "id": "rating",
+      "title": "Rating",
+      "description": "Star-based rating input and display component.",
+      "category": "core",
+      "status": "beta",
+      "subpath": "./rating",
+      "importPath": "oryn-ui/rating",
+      "exports": [
+        "Rating",
+        "RatingProps"
+      ],
+      "sourceFile": "src/components/core/rating.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/rating",
+      "examplesUrl": "/docs/components/rating#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add rating"
+      }
+    },
+    {
+      "id": "skeleton",
+      "title": "Skeleton",
+      "description": "Animated placeholder preview while asynchronous content loads.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./skeleton",
+      "importPath": "oryn-ui/skeleton",
+      "exports": [
+        "Skeleton",
+        "SkeletonProps"
+      ],
+      "sourceFile": "src/components/core/skeleton.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/skeleton",
+      "examplesUrl": "/docs/components/skeleton#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add skeleton"
+      }
+    },
+    {
+      "id": "textarea",
+      "title": "Textarea",
+      "description": "Multi-line text input with auto-resize and validation.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./textarea",
+      "importPath": "oryn-ui/textarea",
+      "exports": [
+        "Textarea",
+        "TextareaProps"
+      ],
+      "sourceFile": "src/components/core/textarea.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/textarea",
+      "examplesUrl": "/docs/components/textarea#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add textarea"
+      }
+    },
+    {
+      "id": "button-group",
+      "title": "Button Group",
+      "description": "Container for grouping adjacent buttons with seamless border merging.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./button-group",
+      "importPath": "oryn-ui/button-group",
+      "exports": [
+        "ButtonGroup",
+        "ButtonGroupProps"
+      ],
+      "sourceFile": "src/components/core/button-group.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/button-group",
+      "examplesUrl": "/docs/components/button-group#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add button-group"
+      }
+    },
+    {
+      "id": "input-group",
+      "title": "Input Group",
+      "description": "Composite input wrapper with text addons and prefix/suffix action slots.",
+      "category": "core",
+      "status": "stable",
+      "subpath": "./input-group",
+      "importPath": "oryn-ui/input-group",
+      "exports": [
+        "InputGroup",
+        "InputGroupAddon",
+        "InputGroupProps",
+        "InputGroupAddonProps"
+      ],
+      "sourceFile": "src/components/core/input-group.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/input-group",
+      "examplesUrl": "/docs/components/input-group#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add input-group"
+      }
+    },
+    {
+      "id": "accordion",
+      "title": "Accordion",
+      "description": "Vertically stacked interactive disclosures with collapsible sections.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./accordion",
+      "importPath": "oryn-ui/accordion",
+      "exports": [
+        "Accordion",
+        "AccordionProps",
+        "AccordionItem"
+      ],
+      "sourceFile": "src/components/forms/accordion.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/accordion",
+      "examplesUrl": "/docs/components/accordion#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add accordion"
+      }
+    },
+    {
+      "id": "breadcrumbs",
+      "title": "Breadcrumbs",
+      "description": "Hierarchical navigation trail indicating current page location.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./breadcrumbs",
+      "importPath": "oryn-ui/breadcrumbs",
+      "exports": [
+        "Breadcrumbs",
+        "BreadcrumbsProps",
+        "BreadcrumbItem",
+        "Breadcrumb",
+        "BreadcrumbList",
+        "BreadcrumbLink",
+        "BreadcrumbPage",
+        "BreadcrumbSeparator",
+        "BreadcrumbEllipsis"
+      ],
+      "sourceFile": "src/components/forms/breadcrumbs.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/breadcrumbs",
+      "examplesUrl": "/docs/components/breadcrumbs#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add breadcrumbs"
+      }
+    },
+    {
+      "id": "calendar",
+      "title": "Calendar",
+      "description": "Interactive month-view calendar with single and range date selection.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./calendar",
+      "importPath": "oryn-ui/calendar",
+      "exports": [
+        "Calendar",
+        "CalendarProps"
+      ],
+      "sourceFile": "src/components/forms/calendar.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/calendar",
+      "examplesUrl": "/docs/components/calendar#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add calendar"
+      }
+    },
+    {
+      "id": "datetime-picker",
+      "title": "DateTime Picker",
+      "description": "Combined date and time picker input with dropdown selection.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./datetime-picker",
+      "importPath": "oryn-ui/datetime-picker",
+      "exports": [
+        "DateTimePicker",
+        "DateTimePickerProps"
+      ],
+      "sourceFile": "src/components/forms/datetime-picker.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/datetime-picker",
+      "examplesUrl": "/docs/components/datetime-picker#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add datetime-picker"
+      }
+    },
+    {
+      "id": "color-picker",
+      "title": "Color Picker",
+      "description": "Interactive color picker with saturation/brightness canvas, hue slider, eye-dropper, and HEX/RGB/HSL conversion.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./color-picker",
+      "importPath": "oryn-ui/color-picker",
+      "exports": [
+        "ColorPicker",
+        "ColorPickerProps",
+        "ColorPickerTrigger",
+        "ColorPickerContent"
+      ],
+      "sourceFile": "src/components/forms/color-picker.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-click-outside.ts",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-click-outside.ts",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/color-picker",
+      "examplesUrl": "/docs/components/color-picker#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add color-picker"
+      }
+    },
+    {
+      "id": "input-otp",
+      "title": "Input OTP",
+      "description": "Segmented one-time password input with automatic focus shifting.",
+      "category": "forms",
+      "status": "beta",
+      "subpath": "./input-otp",
+      "importPath": "oryn-ui/input-otp",
+      "exports": [
+        "InputOTP",
+        "InputOTPGroup",
+        "InputOTPSlot",
+        "InputOTPProps"
+      ],
+      "sourceFile": "src/components/forms/input-otp.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/input-otp",
+      "examplesUrl": "/docs/components/input-otp#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add input-otp"
+      }
+    },
+    {
+      "id": "radio-group",
+      "title": "Radio Group",
+      "description": "A set of checkable buttons where only one may be checked at a time.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./radio-group",
+      "importPath": "oryn-ui/radio-group",
+      "exports": [
+        "RadioGroup",
+        "RadioGroupItem",
+        "RadioGroupProps"
+      ],
+      "sourceFile": "src/components/forms/radio-group.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/radio-group",
+      "examplesUrl": "/docs/components/radio-group#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add radio-group"
+      }
+    },
+    {
+      "id": "form",
+      "title": "Form",
+      "description": "Form integration wrappers with validation feedback.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./form",
+      "importPath": "oryn-ui/form",
+      "exports": [
+        "Form",
+        "FormField",
+        "FormItem",
+        "FormLabel",
+        "FormControl",
+        "FormDescription",
+        "FormMessage",
+        "useFormField"
+      ],
+      "sourceFile": "src/components/forms/react-hook-form.tsx",
+      "sourceDependencies": [
+        "src/components/forms/form.tsx",
+        "src/hooks/use-id.ts",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/utils.ts",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/form",
+      "examplesUrl": "/docs/components/form#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add form"
+      }
+    },
+    {
+      "id": "tabs",
+      "title": "Tabs",
+      "description": "Layered panels of content displaying one view at a time.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./tabs",
+      "importPath": "oryn-ui/tabs",
+      "exports": [
+        "Tabs",
+        "TabsProps",
+        "TabItem"
+      ],
+      "sourceFile": "src/components/forms/tabs.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/tabs",
+      "examplesUrl": "/docs/components/tabs#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add tabs"
+      }
+    },
+    {
+      "id": "password-input",
+      "title": "Password Input",
+      "description": "Password input with integrated reveal toggle, strength meter, and caps-lock detection.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./password-input",
+      "importPath": "oryn-ui/password-input",
+      "exports": [
+        "PasswordInput",
+        "PasswordInputProps"
+      ],
+      "sourceFile": "src/components/forms/password-input.tsx",
+      "sourceDependencies": [
+        "src/components/core/input.tsx",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/password-input",
+      "examplesUrl": "/docs/components/password-input#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add password-input"
+      }
+    },
+    {
+      "id": "number-input",
+      "title": "Number Input",
+      "description": "Numeric stepper input with increment buttons, clamp bounds, and arrow key support.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./number-input",
+      "importPath": "oryn-ui/number-input",
+      "exports": [
+        "NumberInput",
+        "NumberInputProps"
+      ],
+      "sourceFile": "src/components/forms/number-input.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/number-input",
+      "examplesUrl": "/docs/components/number-input#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add number-input"
+      }
+    },
+    {
+      "id": "multi-select",
+      "title": "Multi Select",
+      "description": "Searchable multi-tag selector with pill removal, keyboard navigation, and max badges.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./multi-select",
+      "importPath": "oryn-ui/multi-select",
+      "exports": [
+        "MultiSelect",
+        "MultiSelectProps",
+        "MultiSelectOption"
+      ],
+      "sourceFile": "src/components/forms/multi-select.tsx",
+      "sourceDependencies": [
+        "src/components/media/badge.tsx",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/multi-select",
+      "examplesUrl": "/docs/components/multi-select#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add multi-select"
+      }
+    },
+    {
+      "id": "date-range-picker",
+      "title": "Date Range Picker",
+      "description": "Calendar date range selector with fast preset ranges and keyboard navigation.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./date-range-picker",
+      "importPath": "oryn-ui/date-range-picker",
+      "exports": [
+        "DateRangePicker",
+        "DateRangePickerProps",
+        "DateRange",
+        "DateRangePreset"
+      ],
+      "sourceFile": "src/components/forms/date-range-picker.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/date-range-picker",
+      "examplesUrl": "/docs/components/date-range-picker#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add date-range-picker"
+      }
+    },
+    {
+      "id": "time-picker",
+      "title": "Time Picker",
+      "description": "Segmented time selector supporting 12h/24h formats and minute steps.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./time-picker",
+      "importPath": "oryn-ui/time-picker",
+      "exports": [
+        "TimePicker",
+        "TimePickerProps"
+      ],
+      "sourceFile": "src/components/forms/time-picker.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/time-picker",
+      "examplesUrl": "/docs/components/time-picker#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add time-picker"
+      }
+    },
+    {
+      "id": "file-upload",
+      "title": "File Upload",
+      "description": "Drag-and-drop file upload dropzone with preview cards, size limits, and removal.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./file-upload",
+      "importPath": "oryn-ui/file-upload",
+      "exports": [
+        "FileUpload",
+        "FileUploadProps",
+        "formatBytes"
+      ],
+      "sourceFile": "src/components/forms/file-upload.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/file-upload",
+      "examplesUrl": "/docs/components/file-upload#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add file-upload"
+      }
+    },
+    {
+      "id": "prompt-input",
+      "title": "Prompt Input",
+      "description": "Auto-resizing chat prompt input with action slots, submit triggers, and stop buttons.",
+      "category": "forms",
+      "status": "stable",
+      "subpath": "./prompt-input",
+      "importPath": "oryn-ui/prompt-input",
+      "exports": [
+        "PromptInput",
+        "PromptInputProps"
+      ],
+      "sourceFile": "src/components/forms/prompt-input.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/prompt-input",
+      "examplesUrl": "/docs/components/prompt-input#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add prompt-input"
+      }
+    },
+    {
+      "id": "drawer",
+      "title": "Drawer",
+      "description": "Off-canvas sliding overlay from any viewport edge.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./drawer",
+      "importPath": "oryn-ui/drawer",
+      "exports": [
+        "Drawer",
+        "DrawerProps"
+      ],
+      "sourceFile": "src/components/layout/drawer.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-focus-trap.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/portal.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/overlay-stack.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/presence.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/drawer",
+      "examplesUrl": "/docs/components/drawer#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add drawer"
+      }
+    },
+    {
+      "id": "layout-shell",
+      "title": "Layout",
+      "description": "Responsive shell layout with header, sidebar, and container.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./layout-shell",
+      "importPath": "oryn-ui/layout-shell",
+      "exports": [
+        "Layout",
+        "LayoutProps"
+      ],
+      "sourceFile": "src/components/layout/layout.tsx",
+      "sourceDependencies": [
+        "src/components/layout/navbar.tsx",
+        "src/components/layout/sidebar.tsx",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/layout-shell",
+      "examplesUrl": "/docs/components/layout-shell#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add layout-shell"
+      }
+    },
+    {
+      "id": "modal",
+      "title": "Modal",
+      "description": "Centered dialog window overlaid above primary page content.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./modal",
+      "importPath": "oryn-ui/modal",
+      "exports": [
+        "Modal",
+        "ModalProps"
+      ],
+      "sourceFile": "src/components/layout/modal.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-focus-trap.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/portal.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/overlay-stack.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/presence.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/modal",
+      "examplesUrl": "/docs/components/modal#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add modal"
+      }
+    },
+    {
+      "id": "navbar",
+      "title": "Navbar",
+      "description": "Top header navigation bar with profile menu and mobile collapse.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./navbar",
+      "importPath": "oryn-ui/navbar",
+      "exports": [
+        "Navbar",
+        "NavbarProps"
+      ],
+      "sourceFile": "src/components/layout/navbar.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/navbar",
+      "examplesUrl": "/docs/components/navbar#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add navbar"
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "description": "Floating contextual container anchored to a trigger element.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./popover",
+      "importPath": "oryn-ui/popover",
+      "exports": [
+        "Popover",
+        "PopoverTrigger",
+        "PopoverContent",
+        "PopoverProps"
+      ],
+      "sourceFile": "src/components/layout/popover.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-click-outside.ts",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/use-click-outside.ts",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/popover",
+      "examplesUrl": "/docs/components/popover#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add popover"
+      }
+    },
+    {
+      "id": "resizable",
+      "title": "Resizable",
+      "description": "Draggable dividing panels for split-pane interfaces.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./resizable",
+      "importPath": "oryn-ui/resizable",
+      "exports": [
+        "Resizable",
+        "ResizableProps"
+      ],
+      "sourceFile": "src/components/layout/resizable.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/resizable",
+      "examplesUrl": "/docs/components/resizable#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add resizable"
+      }
+    },
+    {
+      "id": "scroll-area",
+      "title": "Scroll Area",
+      "description": "Cross-browser custom scrollable container with styled scrollbars.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./scroll-area",
+      "importPath": "oryn-ui/scroll-area",
+      "exports": [
+        "ScrollArea",
+        "ScrollAreaProps"
+      ],
+      "sourceFile": "src/components/layout/scroll-area.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/scroll-area",
+      "examplesUrl": "/docs/components/scroll-area#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add scroll-area"
+      }
+    },
+    {
+      "id": "sheet",
+      "title": "Sheet",
+      "description": "Side sheet modal overlay for detailed workflows and filters.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./sheet",
+      "importPath": "oryn-ui/sheet",
+      "exports": [
+        "Sheet",
+        "SheetTrigger",
+        "SheetContent",
+        "SheetHeader",
+        "SheetFooter",
+        "SheetTitle",
+        "SheetDescription",
+        "SheetProps"
+      ],
+      "sourceFile": "src/components/layout/sheet.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-focus-trap.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/focus.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/presence.tsx",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/sheet",
+      "examplesUrl": "/docs/components/sheet#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add sheet"
+      }
+    },
+    {
+      "id": "sidebar",
+      "title": "Sidebar",
+      "description": "Persistent or collapsible lateral navigation menu.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./sidebar",
+      "importPath": "oryn-ui/sidebar",
+      "exports": [
+        "Sidebar",
+        "SidebarProps"
+      ],
+      "sourceFile": "src/components/layout/sidebar.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/sidebar",
+      "examplesUrl": "/docs/components/sidebar#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add sidebar"
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "description": "Floating popup that provides contextual help on hover and focus.",
+      "category": "layout",
+      "status": "stable",
+      "subpath": "./tooltip",
+      "importPath": "oryn-ui/tooltip",
+      "exports": [
+        "Tooltip",
+        "TooltipTrigger",
+        "TooltipContent",
+        "TooltipProvider",
+        "TooltipProps"
+      ],
+      "sourceFile": "src/components/layout/tooltip.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/tooltip",
+      "examplesUrl": "/docs/components/tooltip#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add tooltip"
+      }
+    },
+    {
+      "id": "dialog",
+      "title": "Dialog",
+      "description": "Modal dialog overlay that demands user interaction.",
+      "category": "overlay",
+      "status": "stable",
+      "subpath": "./dialog",
+      "importPath": "oryn-ui/dialog",
+      "exports": [
+        "Dialog",
+        "DialogTrigger",
+        "DialogContent",
+        "DialogHeader",
+        "DialogFooter",
+        "DialogTitle",
+        "DialogDescription",
+        "DialogClose",
+        "useDialog",
+        "DialogProps"
+      ],
+      "sourceFile": "src/components/overlay/dialog.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-focus-trap.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/overlay-stack.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/presence.tsx",
+        "src/primitives/slot.tsx",
+        "src/theme/tokens.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/dialog",
+      "examplesUrl": "/docs/components/dialog#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add dialog"
+      }
+    },
+    {
+      "id": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "Confirmation modal window for destructive and critical user actions.",
+      "category": "overlay",
+      "status": "stable",
+      "subpath": "./alert-dialog",
+      "importPath": "oryn-ui/alert-dialog",
+      "exports": [
+        "AlertDialog",
+        "AlertDialogTrigger",
+        "AlertDialogContent",
+        "AlertDialogHeader",
+        "AlertDialogFooter",
+        "AlertDialogTitle",
+        "AlertDialogDescription",
+        "AlertDialogAction",
+        "AlertDialogCancel",
+        "useAlertDialog",
+        "AlertDialogProps"
+      ],
+      "sourceFile": "src/components/overlay/alert-dialog.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-focus-trap.ts",
+        "src/hooks/use-id.ts",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/focus.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/presence.tsx",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/alert-dialog",
+      "examplesUrl": "/docs/components/alert-dialog#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add alert-dialog"
+      }
+    },
+    {
+      "id": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "description": "Contextual action menu triggered by a click or hover.",
+      "category": "overlay",
+      "status": "stable",
+      "subpath": "./dropdown-menu",
+      "importPath": "oryn-ui/dropdown-menu",
+      "exports": [
+        "DropdownMenu",
+        "DropdownMenuTrigger",
+        "DropdownMenuContent",
+        "DropdownMenuItem",
+        "DropdownMenuLabel",
+        "DropdownMenuSeparator",
+        "DropdownMenuGroup",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuProps"
+      ],
+      "sourceFile": "src/components/overlay/dropdown-menu.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-click-outside.ts",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-focus-trap.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/use-click-outside.ts",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/overlay-stack.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/presence.tsx",
+        "src/primitives/slot.tsx",
+        "src/theme/tokens.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/dropdown-menu",
+      "examplesUrl": "/docs/components/dropdown-menu#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add dropdown-menu"
+      }
+    },
+    {
+      "id": "context-menu",
+      "title": "Context Menu",
+      "description": "Menu displayed upon right-clicking a designated trigger area.",
+      "category": "overlay",
+      "status": "stable",
+      "subpath": "./context-menu",
+      "importPath": "oryn-ui/context-menu",
+      "exports": [
+        "ContextMenu",
+        "ContextMenuTrigger",
+        "ContextMenuContent",
+        "ContextMenuItem",
+        "ContextMenuProps"
+      ],
+      "sourceFile": "src/components/overlay/context-menu.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-click-outside.ts",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/use-click-outside.ts",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/context-menu",
+      "examplesUrl": "/docs/components/context-menu#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add context-menu"
+      }
+    },
+    {
+      "id": "hover-card",
+      "title": "Hover Card",
+      "description": "Rich preview content displayed when hovering over an anchor.",
+      "category": "overlay",
+      "status": "stable",
+      "subpath": "./hover-card",
+      "importPath": "oryn-ui/hover-card",
+      "exports": [
+        "HoverCard",
+        "HoverCardTrigger",
+        "HoverCardContent",
+        "HoverCardProps"
+      ],
+      "sourceFile": "src/components/overlay/hover-card.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/hover-card",
+      "examplesUrl": "/docs/components/hover-card#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add hover-card"
+      }
+    },
+    {
+      "id": "collapsible",
+      "title": "Collapsible",
+      "description": "Single-element disclosure toggle for expanding content.",
+      "category": "overlay",
+      "status": "stable",
+      "subpath": "./collapsible",
+      "importPath": "oryn-ui/collapsible",
+      "exports": [
+        "Collapsible",
+        "CollapsibleTrigger",
+        "CollapsibleContent",
+        "CollapsibleProps"
+      ],
+      "sourceFile": "src/components/overlay/collapsible.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/slot.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/collapsible",
+      "examplesUrl": "/docs/components/collapsible#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add collapsible"
+      }
+    },
+    {
+      "id": "separator",
+      "title": "Separator",
+      "description": "Horizontal or vertical line visually separating sections.",
+      "category": "overlay",
+      "status": "stable",
+      "subpath": "./separator",
+      "importPath": "oryn-ui/separator",
+      "exports": [
+        "Separator",
+        "SeparatorProps"
+      ],
+      "sourceFile": "src/components/overlay/separator.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/separator",
+      "examplesUrl": "/docs/components/separator#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add separator"
+      }
+    },
+    {
+      "id": "toggle",
+      "title": "Toggle",
+      "description": "Two-state button that can be either active or inactive.",
+      "category": "overlay",
+      "status": "stable",
+      "subpath": "./toggle",
+      "importPath": "oryn-ui/toggle",
+      "exports": [
+        "Toggle",
+        "ToggleProps"
+      ],
+      "sourceFile": "src/components/overlay/toggle.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/toggle",
+      "examplesUrl": "/docs/components/toggle#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add toggle"
+      }
+    },
+    {
+      "id": "combobox",
+      "title": "Combobox",
+      "description": "Searchable autocomplete dropdown for large option sets.",
+      "category": "navigation",
+      "status": "stable",
+      "subpath": "./combobox",
+      "importPath": "oryn-ui/combobox",
+      "exports": [
+        "Combobox",
+        "ComboboxProps"
+      ],
+      "sourceFile": "src/components/navigation/combobox.tsx",
+      "sourceDependencies": [
+        "src/components/layout/popover.tsx",
+        "src/hooks/use-click-outside.ts",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/use-click-outside.ts",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/slot.tsx",
+        "src/primitives/visually-hidden-input.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/combobox",
+      "examplesUrl": "/docs/components/combobox#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add combobox"
+      }
+    },
+    {
+      "id": "command",
+      "title": "Command",
+      "description": "Fast, composable command palette with keyboard navigation.",
+      "category": "navigation",
+      "status": "stable",
+      "subpath": "./command",
+      "importPath": "oryn-ui/command",
+      "exports": [
+        "Command",
+        "CommandInput",
+        "CommandList",
+        "CommandEmpty",
+        "CommandGroup",
+        "CommandItem",
+        "CommandShortcut",
+        "CommandSeparator",
+        "CommandDialog",
+        "CommandProps"
+      ],
+      "sourceFile": "src/components/navigation/command.tsx",
+      "sourceDependencies": [
+        "src/components/overlay/dialog.tsx",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-focus-trap.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts",
+        "src/primitives/overlay-stack.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/presence.tsx",
+        "src/primitives/slot.tsx",
+        "src/theme/tokens.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/command",
+      "examplesUrl": "/docs/components/command#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add command"
+      }
+    },
+    {
+      "id": "menubar",
+      "title": "Menubar",
+      "description": "Desktop-application style horizontal top menu bar.",
+      "category": "navigation",
+      "status": "stable",
+      "subpath": "./menubar",
+      "importPath": "oryn-ui/menubar",
+      "exports": [
+        "Menubar",
+        "MenubarMenu",
+        "MenubarTrigger",
+        "MenubarContent",
+        "MenubarItem",
+        "MenubarSeparator",
+        "MenubarProps"
+      ],
+      "sourceFile": "src/components/navigation/menubar.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-click-outside.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/use-click-outside.ts",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/menubar",
+      "examplesUrl": "/docs/components/menubar#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add menubar"
+      }
+    },
+    {
+      "id": "navigation-menu",
+      "title": "Navigation Menu",
+      "description": "Mega-menu collection of links for primary site navigation.",
+      "category": "navigation",
+      "status": "stable",
+      "subpath": "./navigation-menu",
+      "importPath": "oryn-ui/navigation-menu",
+      "exports": [
+        "NavigationMenu",
+        "NavigationMenuList",
+        "NavigationMenuItem",
+        "NavigationMenuContent",
+        "NavigationMenuTrigger",
+        "NavigationMenuLink",
+        "NavigationMenuProps"
+      ],
+      "sourceFile": "src/components/navigation/navigation-menu.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-click-outside.ts",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/portal.tsx",
+        "src/lib/slot.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/navigation-menu",
+      "examplesUrl": "/docs/components/navigation-menu#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add navigation-menu"
+      }
+    },
+    {
+      "id": "pagination",
+      "title": "Pagination",
+      "description": "Navigation control across segmented pages of data.",
+      "category": "navigation",
+      "status": "stable",
+      "subpath": "./pagination",
+      "importPath": "oryn-ui/pagination",
+      "exports": [
+        "Pagination",
+        "PaginationProps"
+      ],
+      "sourceFile": "src/components/navigation/pagination.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/pagination",
+      "examplesUrl": "/docs/components/pagination#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add pagination"
+      }
+    },
+    {
+      "id": "stepper",
+      "title": "Stepper",
+      "description": "Multi-step workflow wizard indicator supporting horizontal and vertical orientations.",
+      "category": "navigation",
+      "status": "stable",
+      "subpath": "./stepper",
+      "importPath": "oryn-ui/stepper",
+      "exports": [
+        "Stepper",
+        "StepperProps",
+        "StepItem"
+      ],
+      "sourceFile": "src/components/navigation/stepper.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/stepper",
+      "examplesUrl": "/docs/components/stepper#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add stepper"
+      }
+    },
+    {
+      "id": "table",
+      "title": "Table",
+      "description": "HTML table primitives for clean structured data presentation.",
+      "category": "data",
+      "status": "stable",
+      "subpath": "./table",
+      "importPath": "oryn-ui/table",
+      "exports": [
+        "Table",
+        "TableHeader",
+        "TableBody",
+        "TableFooter",
+        "TableHead",
+        "TableRow",
+        "TableCell",
+        "TableCaption",
+        "TableProps"
+      ],
+      "sourceFile": "src/components/data/table.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/table",
+      "examplesUrl": "/docs/components/table#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add table"
+      }
+    },
+    {
+      "id": "data-table",
+      "title": "Data Table",
+      "description": "Table with column sorting, filtering, selection, and pagination.",
+      "category": "data",
+      "status": "stable",
+      "subpath": "./data-table",
+      "importPath": "oryn-ui/data-table",
+      "exports": [
+        "DataTable",
+        "DataTableProps"
+      ],
+      "sourceFile": "src/components/data/data-table.tsx",
+      "sourceDependencies": [
+        "src/components/core/checkbox.tsx",
+        "src/components/core/skeleton.tsx",
+        "src/components/data/table.tsx",
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/hooks/use-virtualizer.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/data-table",
+      "examplesUrl": "/docs/components/data-table#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add data-table"
+      }
+    },
+    {
+      "id": "chart",
+      "title": "Chart",
+      "description": "Modern composable SVG charts supporting area, bar, line, pie, and radial bar visualizations with theme CSS variables.",
+      "category": "data",
+      "status": "stable",
+      "subpath": "./chart",
+      "importPath": "oryn-ui/chart",
+      "exports": [
+        "Chart",
+        "ChartProps",
+        "AreaChart",
+        "BarChart",
+        "LineChart",
+        "PieChart",
+        "DoughnutChart",
+        "RadialBarChart",
+        "ChartContainer",
+        "ChartTooltip",
+        "ChartTooltipContent",
+        "ChartLegend",
+        "ChartLegendContent",
+        "ChartStyle"
+      ],
+      "sourceFile": "src/components/data/chart.tsx",
+      "sourceDependencies": [
+        "src/components/core/button.tsx",
+        "src/components/data/chart-a11y.tsx",
+        "src/hooks/use-id.ts",
+        "src/lib/compose-event-handlers.ts",
+        "src/lib/slot.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/slot.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/chart",
+      "examplesUrl": "/docs/components/chart#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add chart"
+      }
+    },
+    {
+      "id": "stat-card",
+      "title": "Stat Card",
+      "description": "Metric card displaying KPI numbers, trend badges, and icons.",
+      "category": "data",
+      "status": "stable",
+      "subpath": "./stat-card",
+      "importPath": "oryn-ui/stat-card",
+      "exports": [
+        "StatCard",
+        "StatCardProps",
+        "StatCardTrend"
+      ],
+      "sourceFile": "src/components/data/stat-card.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/stat-card",
+      "examplesUrl": "/docs/components/stat-card#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add stat-card"
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "description": "Vertical chronological activity stream and event sequence tracker.",
+      "category": "data",
+      "status": "stable",
+      "subpath": "./timeline",
+      "importPath": "oryn-ui/timeline",
+      "exports": [
+        "Timeline",
+        "TimelineItem",
+        "TimelineNode",
+        "TimelineContent",
+        "TimelineTitle",
+        "TimelineDescription",
+        "TimelineTime",
+        "TimelineProps"
+      ],
+      "sourceFile": "src/components/data/timeline.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/timeline",
+      "examplesUrl": "/docs/components/timeline#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add timeline"
+      }
+    },
+    {
+      "id": "tree-view",
+      "title": "Tree View",
+      "description": "Hierarchical navigation tree with branch expansion and keyboard control.",
+      "category": "data",
+      "status": "stable",
+      "subpath": "./tree-view",
+      "importPath": "oryn-ui/tree-view",
+      "exports": [
+        "TreeView",
+        "TreeViewProps",
+        "TreeNode"
+      ],
+      "sourceFile": "src/components/data/tree-view.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/tree-view",
+      "examplesUrl": "/docs/components/tree-view#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add tree-view"
+      }
+    },
+    {
+      "id": "alert",
+      "title": "Alert",
+      "description": "In-page banner conveying important status messages.",
+      "category": "feedback",
+      "status": "stable",
+      "subpath": "./alert",
+      "importPath": "oryn-ui/alert",
+      "exports": [
+        "Alert",
+        "AlertTitle",
+        "AlertDescription",
+        "AlertProps"
+      ],
+      "sourceFile": "src/components/feedback/alert.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/alert",
+      "examplesUrl": "/docs/components/alert#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add alert"
+      }
+    },
+    {
+      "id": "toast",
+      "title": "Toast",
+      "description": "Temporary floating notifications with auto-dismiss timers.",
+      "category": "feedback",
+      "status": "stable",
+      "subpath": "./toast",
+      "importPath": "oryn-ui/toast",
+      "exports": [
+        "Toast",
+        "ToastProvider",
+        "useToast",
+        "ToastProps"
+      ],
+      "sourceFile": "src/components/feedback/toast.tsx",
+      "sourceDependencies": [
+        "src/components/feedback/sonner.tsx",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/portal.tsx",
+        "src/lib/utils.ts",
+        "src/primitives/portal.tsx"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        },
+        "react-dom": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/toast",
+      "examplesUrl": "/docs/components/toast#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add toast"
+      }
+    },
+    {
+      "id": "sonner",
+      "title": "Sonner",
+      "description": "Opinionated stacked toast manager with swipe dismiss gestures.",
+      "category": "feedback",
+      "status": "stable",
+      "subpath": "./sonner",
+      "importPath": "oryn-ui/sonner",
+      "exports": [
+        "Toaster",
+        "toast",
+        "SonnerProps"
+      ],
+      "sourceFile": "src/components/feedback/sonner.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/sonner",
+      "examplesUrl": "/docs/components/sonner#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add sonner"
+      }
+    },
+    {
+      "id": "spinner",
+      "title": "Spinner",
+      "description": "Accessible animated indeterminate loading indicator with screen reader support.",
+      "category": "feedback",
+      "status": "stable",
+      "subpath": "./spinner",
+      "importPath": "oryn-ui/spinner",
+      "exports": [
+        "Spinner",
+        "SpinnerProps"
+      ],
+      "sourceFile": "src/components/feedback/spinner.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/spinner",
+      "examplesUrl": "/docs/components/spinner#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add spinner"
+      }
+    },
+    {
+      "id": "empty-state",
+      "title": "Empty State",
+      "description": "Clean zero-data graphic container for empty lists, search results, and tables.",
+      "category": "feedback",
+      "status": "stable",
+      "subpath": "./empty-state",
+      "importPath": "oryn-ui/empty-state",
+      "exports": [
+        "EmptyState",
+        "EmptyStateIcon",
+        "EmptyStateTitle",
+        "EmptyStateDescription",
+        "EmptyStateActions",
+        "EmptyStateProps"
+      ],
+      "sourceFile": "src/components/feedback/empty-state.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/empty-state",
+      "examplesUrl": "/docs/components/empty-state#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add empty-state"
+      }
+    },
+    {
+      "id": "banner",
+      "title": "Banner",
+      "description": "Full-width top-level announcement banner with action and dismiss controls.",
+      "category": "feedback",
+      "status": "stable",
+      "subpath": "./banner",
+      "importPath": "oryn-ui/banner",
+      "exports": [
+        "Banner",
+        "BannerProps",
+        "BannerVariant"
+      ],
+      "sourceFile": "src/components/feedback/banner.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/banner",
+      "examplesUrl": "/docs/components/banner#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add banner"
+      }
+    },
+    {
+      "id": "message-bubble",
+      "title": "Message Bubble",
+      "description": "Conversational chat message card with avatar, author, timestamp, and copy action.",
+      "category": "feedback",
+      "status": "stable",
+      "subpath": "./message-bubble",
+      "importPath": "oryn-ui/message-bubble",
+      "exports": [
+        "MessageBubble",
+        "MessageBubbleProps",
+        "MessageRole"
+      ],
+      "sourceFile": "src/components/feedback/message-bubble.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-clipboard.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/message-bubble",
+      "examplesUrl": "/docs/components/message-bubble#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add message-bubble"
+      }
+    },
+    {
+      "id": "reasoning-disclosure",
+      "title": "Reasoning Disclosure",
+      "description": "Collapsible AI thinking and reasoning trace widget with streaming pulse indicators.",
+      "category": "feedback",
+      "status": "stable",
+      "subpath": "./reasoning-disclosure",
+      "importPath": "oryn-ui/reasoning-disclosure",
+      "exports": [
+        "ReasoningDisclosure",
+        "ReasoningDisclosureProps"
+      ],
+      "sourceFile": "src/components/feedback/reasoning-disclosure.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/reasoning-disclosure",
+      "examplesUrl": "/docs/components/reasoning-disclosure#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add reasoning-disclosure"
+      }
+    },
+    {
+      "id": "tool-call-card",
+      "title": "Tool Call Card",
+      "description": "Interactive agent tool execution card with parameter inspection and status badges.",
+      "category": "feedback",
+      "status": "stable",
+      "subpath": "./tool-call-card",
+      "importPath": "oryn-ui/tool-call-card",
+      "exports": [
+        "ToolCallCard",
+        "ToolCallCardProps",
+        "ToolCallStatus"
+      ],
+      "sourceFile": "src/components/feedback/tool-call-card.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-controllable-state.ts",
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/use-controllable-state.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/tool-call-card",
+      "examplesUrl": "/docs/components/tool-call-card#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add tool-call-card"
+      }
+    },
+    {
+      "id": "avatar",
+      "title": "Avatar",
+      "description": "User avatar displaying image with fallback to initials.",
+      "category": "media",
+      "status": "stable",
+      "subpath": "./avatar",
+      "importPath": "oryn-ui/avatar",
+      "exports": [
+        "Avatar",
+        "AvatarProps"
+      ],
+      "sourceFile": "src/components/media/avatar.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/avatar",
+      "examplesUrl": "/docs/components/avatar#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add avatar"
+      }
+    },
+    {
+      "id": "badge",
+      "title": "Badge",
+      "description": "Small status indicator and categorical pill.",
+      "category": "media",
+      "status": "stable",
+      "subpath": "./badge",
+      "importPath": "oryn-ui/badge",
+      "exports": [
+        "Badge",
+        "BadgeProps"
+      ],
+      "sourceFile": "src/components/media/badge.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/badge",
+      "examplesUrl": "/docs/components/badge#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add badge"
+      }
+    },
+    {
+      "id": "aspect-ratio",
+      "title": "Aspect Ratio",
+      "description": "Container ensuring desired width-to-height ratio for embeds.",
+      "category": "media",
+      "status": "stable",
+      "subpath": "./aspect-ratio",
+      "importPath": "oryn-ui/aspect-ratio",
+      "exports": [
+        "AspectRatio",
+        "AspectRatioProps"
+      ],
+      "sourceFile": "src/components/media/aspect-ratio.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/aspect-ratio",
+      "examplesUrl": "/docs/components/aspect-ratio#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add aspect-ratio"
+      }
+    },
+    {
+      "id": "carousel",
+      "title": "Carousel",
+      "description": "Interactive slide carousel with keyboard and touch support.",
+      "category": "media",
+      "status": "stable",
+      "subpath": "./carousel",
+      "importPath": "oryn-ui/carousel",
+      "exports": [
+        "Carousel",
+        "CarouselContent",
+        "CarouselItem",
+        "CarouselPrevious",
+        "CarouselNext",
+        "CarouselProps"
+      ],
+      "sourceFile": "src/components/media/carousel.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/icons/index.tsx",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/carousel",
+      "examplesUrl": "/docs/components/carousel#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add carousel"
+      }
+    },
+    {
+      "id": "typography",
+      "title": "Typography",
+      "description": "Semantic text elements styled with consistent typography scale.",
+      "category": "media",
+      "status": "stable",
+      "subpath": "./typography",
+      "importPath": "oryn-ui/typography",
+      "exports": [
+        "TypographyH1",
+        "TypographyH2",
+        "TypographyH3",
+        "TypographyH4",
+        "TypographyP",
+        "TypographyBlockquote",
+        "TypographyCode",
+        "TypographyLead",
+        "TypographyProps"
+      ],
+      "sourceFile": "src/components/media/typography.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/typography",
+      "examplesUrl": "/docs/components/typography#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add typography"
+      }
+    },
+    {
+      "id": "kbd",
+      "title": "Kbd",
+      "description": "Keyboard key and shortcut indicator badge with platform normalization.",
+      "category": "media",
+      "status": "stable",
+      "subpath": "./kbd",
+      "importPath": "oryn-ui/kbd",
+      "exports": [
+        "Kbd",
+        "KbdProps",
+        "formatKeySymbol"
+      ],
+      "sourceFile": "src/components/media/kbd.tsx",
+      "sourceDependencies": [
+        "src/hooks/use-id.ts",
+        "src/lib/utils.ts"
+      ],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "peerDependencies": {
+        "react": {
+          "range": ">=18.0.0",
+          "optional": false
+        }
+      },
+      "docsUrl": "/docs/components/kbd",
+      "examplesUrl": "/docs/components/kbd#examples",
+      "install": {
+        "npm": "npm install oryn-ui",
+        "source": "npx oryn-ui add kbd"
+      }
+    }
+  ]
+}

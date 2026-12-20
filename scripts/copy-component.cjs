@@ -436,7 +436,19 @@ function writeFiles(files, options) {
   }
 }
 
-main().catch((error) => {
-  console.error(`ORYN UI: ${error.message}`);
-  process.exitCode = 1;
-});
+function getComponentSources(name) {
+  const component = COMPONENT_REGISTRY[name];
+  if (!Object.hasOwn(COMPONENT_REGISTRY, name)) throw new Error(`Unknown component: ${name}`);
+  const files = new Map();
+  collectFiles(path.join(rootDir, component.sourceFile), rootDir, files);
+  return [...files.keys()].map((file) => path.relative(rootDir, file).split(path.sep).join('/'));
+}
+
+module.exports = { getComponentSources, componentManifest };
+
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(`ORYN UI: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

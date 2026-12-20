@@ -209,6 +209,10 @@ For AI agents and human contributors, see [AGENTS.md](./AGENTS.md) for architect
 
 ---
 
+## Component registry
+
+The documentation site serves [registry.json](https://oryn-ui.vercel.app/registry.json) with component imports, source-copy dependencies, example links, and install commands. Regenerate it with `npm run build && npm run generate:registry` after modifying the component manifest or source dependencies.
+
 ## 🤝 Community & Contributing
 
 We welcome contributions of all kinds! Please see our community guides before submitting an issue or pull request:

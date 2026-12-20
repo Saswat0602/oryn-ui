@@ -6,7 +6,7 @@ Welcome to the **ORYN UI** repository. This document provides a comprehensive gu
 
 ## 1. Project Overview & Architectural Standards
 
-**ORYN UI** (`oryn-ui`) is an enterprise-grade React UI component library built with **TypeScript** and **Tailwind CSS**, featuring 57+ components and subpath modules with extensive customization, animations, accessibility, and theme support.
+**ORYN UI** (`oryn-ui`) is an enterprise-grade React UI component library built with **TypeScript** and **Tailwind CSS**, featuring 76 registered components with category and individual entry points, customization, animations, accessibility, and theme support.
 
 ### Monorepo Structure:
 1. **Root (`/`)**: The published npm package (`oryn-ui`), bundled with `tsup` into ESM and `.d.mts` files in `dist/`.
@@ -177,7 +177,7 @@ When adding a new component to the library, follow this strict checklist:
    - Register the component in `docs/src/lib/component-registry.ts` with title, category, status, and description.
    - Add live interactive examples in `docs/src/lib/examples/<category>.tsx`.
    - Add prop descriptions in `docs/src/lib/component-props.ts`.
-   - Update `COMPONENTS_STATUS.md`.
+   - After rebuilding, run `npm run generate:registry` to refresh `docs/public/registry.json`.
 4. **Verification**:
    - Run `npm run build` in root to verify ESM and `.d.mts` bundling.
    - Run `npm run build` in `docs` to ensure static page generation succeeds.

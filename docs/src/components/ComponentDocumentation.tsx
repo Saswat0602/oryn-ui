@@ -196,7 +196,7 @@ export function ComponentDocumentation({ slug, component }: ComponentDocumentati
       <div className="pt-4">
         <AnimatePresence mode="wait">
           {activeTab === 'examples' && (
-            <div key="examples" className="space-y-8 sm:space-y-10">
+            <div key="examples" id="examples" className="scroll-mt-20 space-y-8 sm:space-y-10">
               {examples.length > 0 ? (
                 examples.map((example, index) => (
                   <ComponentPreview 

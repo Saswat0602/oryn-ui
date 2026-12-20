@@ -25,7 +25,7 @@ const jetbrainsMono = localFont({
 
 const DEFAULT_TITLE = `${siteConfig.fullName} — React & Tailwind CSS Component Library`
 const DEFAULT_DESCRIPTION =
-  "ORYN UI (oryn-ui) is a modern, lightweight React component library with 75+ accessible, customizable Tailwind CSS & TypeScript UI components, hooks, and AI interface primitives."
+  "ORYN UI (oryn-ui) is a modern, lightweight React component library with 76 accessible, customizable Tailwind CSS & TypeScript UI components, hooks, and AI interface primitives."
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

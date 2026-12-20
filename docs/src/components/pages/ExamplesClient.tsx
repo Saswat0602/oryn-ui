@@ -594,6 +594,7 @@ export function AIAssistantPattern() {
         {[
           { title: 'Operations Dashboard', path: 'operations-dashboard', text: 'Inspect live service metrics and incidents.' },
           { title: 'Agent Workspace', path: 'agent-workspace', text: 'Explore a conversation and its tool calls.' },
+          { title: 'Translucent Analytics Toolbar', path: 'glass-toolbar', text: 'Compare translucent and solid materials over a chart.' },
         ].map((recipe) => (
           <Link key={recipe.path} href={`/docs/examples/${recipe.path}`} prefetch={false}
             className="group flex items-center justify-between gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-muted/50">

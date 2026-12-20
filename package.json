@@ -1084,6 +1084,7 @@
     "test:browser": "playwright test",
     "test:integration": "node scripts/test-integration.cjs",
     "check:pkg": "publint",
+    "generate:registry": "node scripts/generate-registry.cjs",
     "check:manifest": "node scripts/verify-manifest.cjs",
     "changeset": "changeset",
     "version-packages": "changeset version",

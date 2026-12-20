@@ -23,7 +23,7 @@ test.afterAll(() => rmSync(directory, { recursive: true, force: true }))
 test.beforeEach(async ({ page }) => {
   await page.route(`${fixtureOrigin}/**`, (route) => {
     const pathname = new URL(route.request().url()).pathname
-    const docsPages = ['/docs/getting-started', '/docs/examples/operations-dashboard', '/docs/examples/agent-workspace']
+    const docsPages = ['/docs/getting-started', '/docs/examples/operations-dashboard', '/docs/examples/agent-workspace', '/docs/examples/glass-toolbar']
     if (docsPages.includes(pathname)) {
       return route.fulfill({ contentType: 'text/html', body: readFileSync(`docs/.next/server/app${pathname}.html`) })
     }
@@ -207,4 +207,41 @@ test('sends, stops, retries and inspects a deterministic agent run', async ({ pa
   await page.getByText('Sources', { exact: true }).click()
   await expect(page.getByText('Incident INC-2041 · Billing worker retries')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+
+test('keeps the translucent toolbar legible with solid, reduced-motion, and contrast settings', async ({ page, browserName }) => {
+  await page.goto(`${fixtureOrigin}/docs/examples/glass-toolbar`)
+  const toolbar = page.getByRole('group', { name: 'Analytics toolbar' })
+  const solid = toolbar.getByRole('button', { name: 'Solid background' })
+  await expect(solid).toBeVisible()
+  const effect = () => toolbar.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return style.getPropertyValue('backdrop-filter') || style.getPropertyValue('-webkit-backdrop-filter') || 'none'
+  })
+  const supportsBlur = await page.evaluate(() => CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'))
+  if (supportsBlur) expect(await effect()).toMatch(/blur/)
+  await solid.click()
+  await expect(solid).toHaveAttribute('aria-pressed', 'true')
+  expect(await effect()).toBe('none')
+  await toolbar.getByRole('button', { name: 'Success rate' }).click()
+  await expect(page.getByRole('img', { name: 'Successful requests' })).toBeVisible()
+  expect(await solid.evaluate((element) => Number.parseFloat(getComputedStyle(element).transitionDuration))).toBeLessThanOrEqual(0.001)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+
+  await page.evaluate(() => localStorage.setItem('oryn-ui-theme', 'light'))
+  await page.reload()
+  await expect(page.locator('html')).toHaveClass(/\blight\b/)
+  if (browserName === 'chromium') {
+    await page.emulateMedia({ forcedColors: 'active' })
+    expect(await effect()).toBe('none')
+    await expect(toolbar).toHaveCSS('color', await page.evaluate(() => {
+      const probe = document.createElement('span')
+      probe.style.color = 'CanvasText'
+      document.body.append(probe)
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    }))
+  }
 })

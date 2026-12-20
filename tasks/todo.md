@@ -48,7 +48,7 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 - [x] Pack check: Inspect `npm pack --dry-run` output to verify required CLI source files are present and no unintended files are included.
 - [x] Manual check: Run extracted CLI with a nonexistent/missing source path to confirm nonzero exit code.
 
-**Dependencies:** None (confirm Open Question #1 in `tasks/plan.md` — ship `src/` subset vs generated `dist/registry/` payload)
+**Dependencies:** None
 
 **Files likely touched:**
 - `package.json`
@@ -136,7 +136,7 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 
 ## Task 6: Resolve unused prop drift and warnings in core components (`UI-04`, `ENG-01`)
 
-**Description:** Address the 5 warnings in `src/components/core/` — specifically `slider.tsx` (2: unused `variant` and `showValue`), `select.tsx` (1: unused `position`), `checkbox.tsx` (1), and `switch.tsx` (1). Either implement documented observable behavior for `Slider` (`variant`, `showValue`) and `Select` (`position`) or formally deprecate them in types/docs per Open Question #3.
+**Description:** Address the 5 warnings in `src/components/core/` — specifically `slider.tsx` (2: unused `variant` and `showValue`), `select.tsx` (1: unused `position`), `checkbox.tsx` (1), and `switch.tsx` (1). Either implement documented observable behavior for `Slider` (`variant`, `showValue`) and `Select` (`position`) or formally deprecate them in types/docs per the unused public options decision.
 
 **Acceptance criteria:**
 - [x] Zero ESLint warnings remain in the 4 core files.
@@ -146,7 +146,7 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 - [x] Focused lint: `npx eslint --max-warnings 0 src/components/core/slider.tsx src/components/core/select.tsx src/components/core/checkbox.tsx src/components/core/switch.tsx`
 - [x] Core tests: `npx vitest run tests/smoke/core.test.tsx`
 
-**Dependencies:** None (confirm Open Question #3 for `Slider`/`Select` props)
+**Dependencies:** None
 
 **Files likely touched:**
 - `src/components/core/slider.tsx`
@@ -353,7 +353,7 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 - [x] Full gates: `npm run check:pkg && npm run check:manifest && npm run test:integration`
 - [x] Manual check: Verify `head -n 1 dist/*.mjs dist/*.cjs` contains `"use client";` where required and check `dist/button.mjs` chunk graph does not bundle `chart` or `data-table`.
 
-**Dependencies:** Task 13 (confirm Open Question #2 in `tasks/plan.md`)
+**Dependencies:** Task 13
 
 **Files likely touched:**
 - `tsup.config.ts`
@@ -420,7 +420,7 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 
 ## Task 17: Enforce stable row identity and document virtualization in `DataTable` (`UI-02`)
 
-**Description:** Eliminate view-index fallback for selectable rows in `src/components/data/data-table.tsx` when the configured key is missing (per Open Question #5). Keep selection bound to stable record IDs across sorting, filtering, pagination, and controlled data refreshes. Clearly document that virtualized mode disables pagination and sorts/filters loaded client records. Add a repeatable 1k/10k-row benchmark script or test note to guide future server-side operations.
+**Description:** Eliminate view-index fallback for selectable rows in `src/components/data/data-table.tsx` when the configured key is missing (per the row identity decision). Keep selection bound to stable record IDs across sorting, filtering, pagination, and controlled data refreshes. Clearly document that virtualized mode disables pagination and sorts/filters loaded client records. Add a repeatable 1k/10k-row benchmark script or test note to guide future server-side operations.
 
 **Acceptance criteria:**
 - [x] Selected rows remain bound to the same data record across sort order changes, search filtering, page switches, and controlled `data` array updates.
@@ -432,7 +432,7 @@ The final verified tarball is **4,127,136 compressed bytes** and **22,088,092 un
 - [x] Focused tests: `npx vitest run tests/smoke/data.test.tsx`
 - [x] Typecheck & lint: `npm run typecheck && npm run lint`
 
-**Dependencies:** None (confirm Open Question #5 in `tasks/plan.md`)
+**Dependencies:** None
 
 **Files likely touched:**
 - `src/components/data/data-table.tsx`
@@ -535,7 +535,7 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 
 ## Task 21: Reconcile peer dependencies, lockfile workflow, and `AGENTS.md` install docs (`PKG-05`)
 
-**Description:** Align `AGENTS.md`, `README.md`, and `package.json` regarding `lucide-react` and `tailwindcss` (direct dependencies vs optional `peerDependencies`, per Open Question #4). Resolve the dual `package-lock.json` + `docs/package-lock.json` setup despite npm workspaces, choosing one authoritative clean-checkout install workflow and updating CI to match.
+**Description:** Align `AGENTS.md`, `README.md`, and `package.json` regarding `lucide-react` and `tailwindcss` (direct dependencies vs optional `peerDependencies`, per the peers and tooling decision). Resolve the dual `package-lock.json` + `docs/package-lock.json` setup despite npm workspaces, choosing one authoritative clean-checkout install workflow and updating CI to match.
 
 **Acceptance criteria:**
 - [x] `package.json`, `AGENTS.md`, `README.md`, and docs installation page agree 100% on required vs optional peer dependencies and the install command.
@@ -546,7 +546,7 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 - [x] Clean install check in temp clone or `npm ci --dry-run`
 - [x] Docs lint & build: `npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
 
-**Dependencies:** Task 19 (confirm Open Question #4 in `tasks/plan.md`)
+**Dependencies:** Task 19
 
 **Files likely touched:**
 - `package.json`
@@ -618,7 +618,7 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 
 **Acceptance criteria:**
 - [x] Existing 88+ Vitest tests remain untouched and green.
-- [x] Browser tests cover overlays, forms, charts, and theme startup across Chromium/WebKit/Firefox (per Open Question #7 CI cadence).
+- [x] Browser tests cover overlays, forms, charts, and theme startup across Chromium/WebKit/Firefox (using the CI browser cadence).
 - [x] Tests verify keyboard-only operation, `prefers-reduced-motion`, and no horizontal overflow at 375px width.
 - [x] Manual screen-reader checklist is documented alongside `tests/BEHAVIOR_CHECKLIST.md`.
 
@@ -626,7 +626,7 @@ The DataTable benchmark recorded 1.0/0.7/0.6 ms (mount/filter/sort, 1,000 rows) 
 - [x] Focused browser run: `npx playwright test` (at minimum Chromium locally; full 3-browser matrix in CI).
 - [x] Baseline suite: `npm test`
 
-**Dependencies:** Task 16, Task 18, Task 20 (confirm Open Question #7 in `tasks/plan.md`)
+**Dependencies:** Task 16, Task 18, Task 20
 
 **Files likely touched:**
 - `playwright.config.ts` (new)
@@ -762,12 +762,12 @@ The docs build generated 96 pages offline using Webpack. All 97 Vitest tests, 13
 **Description:** Extend `scripts/verify-manifest.cjs` so `src/component.manifest.ts` acts as the authoritative check source for identifiers, subpaths, source files, CLI registry entries (`scripts/copy-component.cjs`), and docs registry entries (`docs/src/lib/component-registry.ts`), while preserving hand-authored usage prose. Refresh stale version claims and test counts (e.g., 75 vs 76 components, 77 vs 88+ tests) in repo docs through the normal workflow.
 
 **Acceptance criteria:**
-- [ ] `npm run check:manifest` fails if a component is missing from `package.json#exports`, `scripts/copy-component.cjs`, `docs/src/lib/component-registry.ts`, or disk.
-- [ ] Stale component/test counts and outdated version claims in `README.md` / `AGENTS.md` / CLI help text are refreshed accurately.
+- [x] `npm run check:manifest` fails if a component is missing from `package.json#exports`, `scripts/copy-component.cjs`, `docs/src/lib/component-registry.ts`, or disk.
+- [x] Stale component/test counts and outdated version claims in `README.md` / `AGENTS.md` / CLI help text are refreshed accurately.
 
 **Verification:**
-- [ ] Manifest check: `npm run check:manifest`
-- [ ] Docs lint: `npm --prefix docs run lint`
+- [x] Manifest check: `npm run check:manifest`
+- [x] Docs lint: `npm --prefix docs run lint`
 
 **Dependencies:** Task 2
 
@@ -787,13 +787,13 @@ The docs build generated 96 pages offline using Webpack. All 97 Vitest tests, 13
 **Description:** Generate a validated, static JSON registry artifact from `src/component.manifest.ts` and CLI metadata containing item IDs, categories, subpaths, internal/peer dependencies, docs URLs, example links, and install commands (`npm` + `npx oryn-ui add`). Serve it statically in docs (`docs/public/registry.json` or route) as the prerequisite before evaluating any MCP integration.
 
 **Acceptance criteria:**
-- [ ] Generated registry JSON validates cleanly against manifest (all 76+ items present with non-empty docs URL, subpath, dependencies, and install command).
-- [ ] Generation is deterministic (re-running yields zero diff when manifest is unchanged).
-- [ ] Zero new runtime dependencies added to the published npm package.
+- [x] Generated registry JSON validates cleanly against manifest (all 76+ items present with non-empty docs URL, subpath, dependencies, and install command).
+- [x] Generation is deterministic (re-running yields zero diff when manifest is unchanged).
+- [x] Zero new runtime dependencies added to the published npm package.
 
 **Verification:**
-- [ ] Generator & manifest check: `node scripts/generate-registry.cjs && npm run check:manifest`
-- [ ] Docs build: `npm --prefix docs run build -- --webpack`
+- [x] Generator & manifest check: `node scripts/generate-registry.cjs && npm run check:manifest`
+- [x] Docs build: `npm --prefix docs run build -- --webpack`
 
 **Dependencies:** Task 29
 
@@ -811,13 +811,13 @@ The docs build generated 96 pages offline using Webpack. All 97 Vitest tests, 13
 **Description:** Build a standalone, docs-only experiment showcasing an original translucent toolbar over an analytics canvas using ORYN semantic tokens, CSS backdrop blur, and a crisp solid fallback (Liquid Glass benchmark). Do NOT add WebGL or modify the core library package.
 
 **Acceptance criteria:**
-- [ ] Experiment lives strictly inside `docs/` and adds zero bytes to the published `oryn-ui` package.
-- [ ] Remains legible in light and dark themes over varying backgrounds, with blur disabled, under `prefers-reduced-motion: reduce`, and with `forced-colors` / high contrast active.
-- [ ] Includes a short note documenting whether WebGL refraction would justify mobile GPU/context-loss/idle-rendering cost (no WebGL added in this task).
+- [x] Experiment lives strictly inside `docs/` and adds zero bytes to the published `oryn-ui` package.
+- [x] Remains legible in light and dark themes over varying backgrounds, with blur disabled, under `prefers-reduced-motion: reduce`, and with `forced-colors` / high contrast active.
+- [x] Includes a short note documenting whether WebGL refraction would justify mobile GPU/context-loss/idle-rendering cost (no WebGL added in this task).
 
 **Verification:**
-- [ ] Docs lint & build: `npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
-- [ ] Manual check: Verify contrast and solid fallback in DevTools (toggle `backdrop-filter` off and `prefers-reduced-motion`).
+- [x] Docs lint & build: `npm --prefix docs run lint && npm --prefix docs run build -- --webpack`
+- [x] Browser check: Verify the solid toggle, reduced motion, both themes, and Chromium forced colors.
 
 **Dependencies:** Task 26
 
@@ -834,11 +834,11 @@ The docs build generated 96 pages offline using Webpack. All 97 Vitest tests, 13
 **Description:** Capture evidence-backed Go/No-Go decisions based on Phase 1–5 data for the remaining roadmap items: optional chart engine adapters (Recharts/ECharts), promoting applied filter chips to a core primitive, MCP server/docs integration, `toast`/`sonner` store unification, strict CSP compatibility fixture, i18n/RTL/locale validation, and dependency update automation.
 
 **Acceptance criteria:**
-- [ ] Each item has an explicit decision (Adopt / Defer / Reject), owner/trigger criteria, and link to supporting benchmark or bundle measurement evidence from Tasks 17, 23, 26–31.
-- [ ] No speculative core APIs are added without documented demand from multiple recipes.
+- [x] Each item has an explicit decision (Adopt / Defer / Reject), owner/trigger criteria, and link to supporting benchmark or bundle measurement evidence from Tasks 17, 23, 26–31.
+- [x] No speculative core APIs are added without documented demand from multiple recipes.
 
 **Verification:**
-- [ ] Manual check: Review memo against `reports/2026-12-20-production-audit/roadmap.md` and `ecosystem-benchmark.md` to confirm zero open items are dropped.
+- [x] Manual check: Review memo against `reports/2026-12-20-production-audit/roadmap.md` and `ecosystem-benchmark.md` to confirm zero open items are dropped.
 
 **Dependencies:** Tasks 17, 23, 26, 27, 28, 30, 31
 
@@ -850,14 +850,16 @@ The docs build generated 96 pages offline using Webpack. All 97 Vitest tests, 13
 ---
 
 ## Final Checkpoint: Full Pre-Push Verification Pipeline
-- [ ] `npm run typecheck` — 0 errors
-- [ ] `npm run lint` — 0 errors, 0 warnings
-- [ ] `npm test` — all unit, smoke, mixed-entry, and overlay regression tests pass (≥88 baseline + new tests)
-- [ ] `npm run build` — ESM, CJS, DTS, and CSS build clean
-- [ ] `npm run check:pkg` — `publint` exits 0
-- [ ] `npm run check:manifest` — manifest, exports, CLI, and docs registry aligned
-- [ ] `npm run test:integration` — React 18/19, Tailwind 3/4, compiled CSS, dual TS resolution, and packed CLI pass
-- [ ] `npm --prefix docs run lint` — 0 errors
-- [ ] `npm --prefix docs run build` — static route generation succeeds (note `--webpack` fallback only if sandbox blocks Turbopack port)
-- [ ] Browser matrix (`npx playwright test`) passes critical flows
+
+The 32 implementation tasks are complete. The final isolated package passed 13 integration checks and measured 1,191,131 compressed bytes. All 97 unit tests passed. Playwright passed 25 checks across Chromium, Firefox and WebKit, with two skipped forced-colors checks outside Chromium. The docs build generated 97 static pages using the Webpack fallback for the local Turbopack worker-port restriction. The registry generator produced identical output on repeat runs, and isolated fault probes verified that drift fails validation.
+- [x] `npm run typecheck` — 0 errors
+- [x] `npm run lint` — 0 errors, 0 warnings
+- [x] `npm test` — all unit, smoke, mixed-entry, and overlay regression tests pass (≥88 baseline + new tests)
+- [x] `npm run build` — ESM, CJS, DTS, and CSS build clean
+- [x] `npm run check:pkg` — `publint` exits 0
+- [x] `npm run check:manifest` — manifest, exports, CLI, and docs registry aligned
+- [x] `npm run test:integration` — React 18/19, Tailwind 3/4, compiled CSS, dual TS resolution, and packed CLI pass
+- [x] `npm --prefix docs run lint` — 0 errors
+- [x] `npm --prefix docs run build` — static route generation succeeds (note `--webpack` fallback only if sandbox blocks Turbopack port)
+- [x] Browser matrix (`npx playwright test`) passes critical flows
 - [ ] Human review complete before any version bump, tag, or npm publish

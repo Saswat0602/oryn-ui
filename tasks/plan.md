@@ -100,11 +100,11 @@ Detailed tasks with acceptance criteria, verification commands, dependencies, an
 - [x] **Checkpoint 7:** Phase 4 complete (motion & recipes verified)
 
 ### Phase 5: Manifest-Driven Registry & Extension Evaluations
-- [ ] Task 29: Unify mechanical metadata checks around `src/component.manifest.ts` (`ENG-04`)
-- [ ] Task 30: Publish machine-readable registry JSON artifact for CLI and docs
-- [ ] Task 31: Add isolated CSS-first translucent glass toolbar docs experiment
-- [ ] Task 32: Write extension and follow-up decision memo (chart adapters, filter toolbar, MCP, toast store, CSP/i18n/RTL)
-- [ ] **Final Checkpoint:** Full pre-push verification pipeline green
+- [x] Task 29: Unify mechanical metadata checks around `src/component.manifest.ts` (`ENG-04`)
+- [x] Task 30: Publish machine-readable registry JSON artifact for CLI and docs
+- [x] Task 31: Add isolated CSS-first translucent glass toolbar docs experiment
+- [x] Task 32: Write extension and follow-up decision memo (chart adapters, filter toolbar, MCP, toast store, CSP/i18n/RTL)
+- [x] **Final Checkpoint:** Full pre-push verification pipeline green
 
 ## Parallelization Opportunities
 
@@ -133,13 +133,13 @@ Detailed tasks with acceptance criteria, verification commands, dependencies, an
 - Keep the existing Lucide peer contract while validating it with clean consumers. CI uses the root workspace lockfile. Complete the lockfile and consumer documentation review in Phase 3.
 - Docs resolves React types to its React 19 definitions. The root package retains React 18 build types, and docs still consumes the built package.
 
-## Open Questions
+## Implementation decisions
 
-1. **CLI source payload (`PKG-02`):** Ship the required `src/` subset directly in `package.json#files` (simpler, zero transform step) or generate a minimal `dist/registry/` payload during build (keeps `src/` out of `files` and excludes dev comments/internal metadata)?
-2. **Shared runtime strategy (`PKG-03`):** Enable `tsup` `splitting: true` per format (smallest bundle, deduplicates all shared modules including `overlayStack` and `toast`) vs extracting explicit shared internal modules (`_internal/*`)?
-3. **Unused props (`UI-04`):** For `Slider` (`variant`, `showValue`) and `Select` (`position`), should we implement observable behavior or deprecate them in declarations/docs?
-4. **Peer dependencies & lockfiles (`PKG-05`):** Should `lucide-react` stay an optional `peerDependency` (matching `package.json`) with `AGENTS.md`/`README.md` updated, or become a direct `dependency`? Confirm whether to delete `docs/package-lock.json` and standardize on root npm workspaces.
-5. **`DataTable` row identity contract (`UI-02`):** When `selectable` is enabled without an explicit `rowKey` and no `id` field exists on row data, should `DataTable` throw in dev, emit a warning and disable selection, or fall back with a documented contract?
-6. **Toast store unification (`roadmap.md`):** After `PKG-03`, keep `toast` forwarding to `sonner` with its own store, or merge into a single shared notification store?
-7. **Browser matrix cadence (`UI-05`):** Run Chromium/WebKit/Firefox Playwright checks on every PR, or Chromium on PR and full 3-browser matrix on nightly/release?
-8. **CSP / i18n / RTL / dependency automation:** Confirm which of these lower-priority roadmap follow-ups should be promoted into Phase 3 vs deferred to Task 32's memo.
+1. **CLI source payload.** Package the required source directories and generate CLI metadata from the manifest at build time.
+2. **Shared runtime.** Use one chunk graph per module format and preserve entry-point compatibility.
+3. **Unused public options.** Keep Slider and Select prop types compatible and deprecate the options that have no observable behavior.
+4. **Peers and tooling.** Keep Tailwind and Lucide optional. Use the root workspace lockfile for the library and docs.
+5. **DataTable identity.** Disable selection for individual rows with missing or duplicate IDs. Keep stable, valid IDs selected across view changes.
+6. **Notifications.** Preserve both existing APIs with shared per-format runtime identity. Revisit state-store consolidation when a lifecycle issue requires it.
+7. **Browser checks.** Run Chromium, Firefox and WebKit on the Node 22 CI job. Run forced-colors emulation in Chromium.
+8. **CSP, i18n, RTL and dependency automation.** Track ownership and adoption triggers in the [extension decision memo](../reports/2026-12-20-production-audit/extension-decisions.md).
